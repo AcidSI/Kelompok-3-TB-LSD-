@@ -164,6 +164,15 @@ async function main() {
     studentId = studentCreate.body.data.user_id;
     const student = await login(studentEmail);
 
+    const unassignedStudents = await request(
+      '/admin/plotting/belum-diplot',
+      'GET',
+      undefined,
+      admin.token,
+    );
+    assert.equal(unassignedStudents.status, 200);
+    assert.ok(unassignedStudents.body.data.some((item) => item.user_id === studentId));
+
     const wrongRole = await request('/admin/users', 'GET', undefined, student.token);
     assert.equal(wrongRole.status, 403, 'Non-admin cannot access Admin endpoint');
     const immutableRole = await request(`/admin/users/${studentId}`, 'PUT', {
@@ -182,6 +191,14 @@ async function main() {
       tanggal_penetapan: tanggalPenetapan,
     }, admin.token);
     assert.equal(plotting.status, 201, 'Admin creates the first supervisor assignment');
+    const afterPlotting = await request(
+      '/admin/plotting/belum-diplot',
+      'GET',
+      undefined,
+      admin.token,
+    );
+    assert.ok(!afterPlotting.body.data.some((item) => item.user_id === studentId));
+
     const duplicatePlotting = await request('/admin/plotting', 'POST', {
       mahasiswa_id: studentId,
       dosen_id: budi.user.user_id,
@@ -210,6 +227,13 @@ async function main() {
     assert.equal(raceResults.filter((result) => result.status === 200).length, 1);
     assert.equal(raceResults.filter((result) => result.status === 409).length, 11);
 
+    const bookedSessions = await request('/mahasiswa/sesi', 'GET', undefined, student.token);
+    assert.equal(bookedSessions.status, 200);
+    assert.equal(
+      bookedSessions.body.data.find((item) => item.slot_id === primarySlot.slot_id).status_slot,
+      'DIPESAN',
+    );
+
     const beforeStart = await request('/mahasiswa/logbook', 'POST', {
       slot_id: primarySlot.slot_id,
       catatan_revisi: 'Catatan untuk pengujian.',
@@ -224,6 +248,10 @@ async function main() {
     }, student.token);
     assert.equal(createdLogbook.status, 201, 'Student submits a logbook after session starts');
     const logbookId = createdLogbook.body.data.logbook_id;
+    const ownLogbooks = await request('/mahasiswa/logbook', 'GET', undefined, student.token);
+    assert.equal(ownLogbooks.status, 200);
+    assert.ok(ownLogbooks.body.data.some((item) => item.logbook_id === logbookId));
+
     const duplicateLogbook = await request('/mahasiswa/logbook', 'POST', {
       slot_id: primarySlot.slot_id,
       catatan_revisi: 'Duplikat.',
@@ -238,7 +266,7 @@ async function main() {
     );
     assert.equal(pendingLogbooks.status, 200, 'Supervisor can list pending logbooks');
     assert.equal(
-      pendingLogbooks.body.data.find((item) => item.logbook_id === logbookId).bisa_acc,
+      pendingLogbooks.body.data.find((item) => item.logbook_id === logbookId).bisa_review,
       true,
     );
 
@@ -261,6 +289,16 @@ async function main() {
     }, budi.token);
     assert.equal(approval.status, 200);
     assert.equal(approval.body.data.status_acc, 'ACC');
+    const approvedLogbooks = await request(
+      '/dosen/logbook?status_acc=ACC',
+      'GET',
+      undefined,
+      budi.token,
+    );
+    assert.equal(
+      approvedLogbooks.body.data.find((item) => item.logbook_id === logbookId).bisa_review,
+      false,
+    );
 
     const tooLateSlot = await createSlot(budi.token, 90);
     await bookSlot(student.token, tooLateSlot.slot_id);
@@ -328,7 +366,7 @@ async function main() {
       budi.token,
     );
     assert.equal(
-      oldSupervisorList.body.data.find((item) => item.logbook_id === oldSupervisorLogbook.body.data.logbook_id).bisa_acc,
+      oldSupervisorList.body.data.find((item) => item.logbook_id === oldSupervisorLogbook.body.data.logbook_id).bisa_review,
       false,
     );
 

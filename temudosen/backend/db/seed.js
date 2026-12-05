@@ -101,6 +101,74 @@ async function ensureActivePlotting(connection, mahasiswaId, dosenId, date) {
   }
 }
 
+function dateTimeDaysAgo(daysAgo) {
+  const date = new Date();
+  date.setDate(date.getDate() - daysAgo);
+  date.setHours(10, 0, 0, 0);
+  const pad = (value) => String(value).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:00`;
+}
+
+async function findDemoSlotTime(connection, dosenId, daysAgo) {
+  for (let offset = 0; offset < 366; offset += 1) {
+    const waktuMulai = dateTimeDaysAgo(daysAgo + offset);
+    const [rows] = await connection.execute(
+      `SELECT slot_id
+       FROM slot_bimbingan
+       WHERE dosen_id = ? AND waktu_mulai = ? AND status_slot <> 'DIBATALKAN'
+       LIMIT 1`,
+      [dosenId, waktuMulai],
+    );
+    if (rows.length === 0) {
+      return waktuMulai;
+    }
+  }
+  throw new Error(`Unable to find an unused demo slot time for supervisor ${dosenId}.`);
+}
+
+async function ensureDemoLogbookHistory(connection, mahasiswaId, dosenId, options) {
+  const [existingSlots] = await connection.execute(
+    `SELECT slot_id
+     FROM slot_bimbingan
+     WHERE mahasiswa_id = ?
+     LIMIT 1
+     FOR UPDATE`,
+    [mahasiswaId],
+  );
+  if (existingSlots.length > 0) {
+    return 0;
+  }
+
+  for (let index = 0; index < options.total; index += 1) {
+    const waktuMulai = await findDemoSlotTime(
+      connection,
+      dosenId,
+      options.daysAgo + (index * 2),
+    );
+    const statusAcc = index < options.approved ? 'ACC' : 'REVISI';
+    const statusSlot = statusAcc === 'ACC' ? 'SELESAI' : 'DIPESAN';
+    const [slotResult] = await connection.execute(
+      `INSERT INTO slot_bimbingan (dosen_id, mahasiswa_id, waktu_mulai, status_slot)
+       VALUES (?, ?, ?, ?)`,
+      [dosenId, mahasiswaId, waktuMulai, statusSlot],
+    );
+    await connection.execute(
+      `INSERT INTO logbook
+         (slot_id, catatan_revisi, catatan_dosen, status_acc, tanggal_isi)
+       VALUES (?, ?, ?, ?, ?)`,
+      [
+        slotResult.insertId,
+        `Catatan bimbingan demo ke-${index + 1}.`,
+        statusAcc === 'REVISI' ? 'Mohon lengkapi bagian pembahasan.' : null,
+        statusAcc,
+        waktuMulai,
+      ],
+    );
+  }
+
+  return options.total;
+}
+
 async function seed() {
   if (process.env.NODE_ENV !== 'development') {
     throw new Error('Development seed is only allowed when NODE_ENV=development.');
@@ -115,6 +183,7 @@ async function seed() {
     demoUsers.map(() => bcrypt.hash(password, env.bcryptRounds)),
   );
   const userIds = new Map();
+  let demoLogbooks = 0;
 
   await withTransaction(async (connection) => {
     for (let index = 0; index < demoUsers.length; index += 1) {
@@ -140,9 +209,29 @@ async function seed() {
       userIds.get('siti@temudosen.test'),
       '2026-09-01',
     );
+
+    demoLogbooks += await ensureDemoLogbookHistory(
+      connection,
+      userIds.get('andi@temudosen.test'),
+      userIds.get('budi@temudosen.test'),
+      { total: 8, approved: 8, daysAgo: 60 },
+    );
+    demoLogbooks += await ensureDemoLogbookHistory(
+      connection,
+      userIds.get('dina@temudosen.test'),
+      userIds.get('budi@temudosen.test'),
+      { total: 3, approved: 2, daysAgo: 20 },
+    );
+    demoLogbooks += await ensureDemoLogbookHistory(
+      connection,
+      userIds.get('rafi@temudosen.test'),
+      userIds.get('siti@temudosen.test'),
+      { total: 8, approved: 8, daysAgo: 60 },
+    );
   });
 
   console.info(`Seeded ${demoUsers.length} development accounts.`);
+  console.info(`Created ${demoLogbooks} demo logbooks where no student booking history existed.`);
 }
 
 seed()

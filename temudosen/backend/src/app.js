@@ -3,6 +3,8 @@ const cors = require('cors');
 const env = require('./config/env');
 const authRoutes = require('./routes/authRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const dosenRoutes = require('./routes/dosenRoutes');
+const mahasiswaRoutes = require('./routes/mahasiswaRoutes');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 const { pool } = require('./config/database');
 
@@ -19,6 +21,8 @@ app.get('/health', async (req, res) => {
 
 app.use('/auth', authRoutes);
 app.use('/admin', adminRoutes);
+app.use('/dosen', dosenRoutes);
+app.use('/mahasiswa', mahasiswaRoutes);
 app.use(notFound);
 app.use(errorHandler);
 

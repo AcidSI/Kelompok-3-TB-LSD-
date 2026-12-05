@@ -42,6 +42,11 @@ async function listPlottingHistory(req, res) {
   res.json({ data: rows });
 }
 
+async function listUnassignedStudents(req, res) {
+  const rows = await plottingService.listUnassignedStudents();
+  res.json({ data: rows });
+}
+
 async function createPlotting(req, res) {
   requireObject(req.body);
   const result = await plottingService.create(
@@ -70,6 +75,7 @@ module.exports = {
   updateUserStatus,
   listPlotting,
   listPlottingHistory,
+  listUnassignedStudents,
   createPlotting,
   movePlotting,
 };

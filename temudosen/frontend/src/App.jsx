@@ -1,122 +1,156 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { AppProvider, useApp } from './services/AppContext';
+import LoginPage from './pages/LoginPage';
+import AdminDashboardPage from './pages/AdminDashboardPage';
+import AdminUsersPage from './pages/AdminUsersPage';
+import AdminPlottingPage from './pages/AdminPlottingPage';
+import DosenDashboardPage from './pages/DosenDashboardPage';
+import DosenSlotsPage from './pages/DosenSlotsPage';
+import DosenReviewLogbookPage from './pages/DosenReviewLogbookPage';
+import MahasiswaDashboardPage from './pages/MahasiswaDashboardPage';
+import MahasiswaPesanSlotPage from './pages/MahasiswaPesanSlotPage';
+import MahasiswaLogbookPage from './pages/MahasiswaLogbookPage';
+import ProdiDashboardPage from './pages/ProdiDashboardPage';
+import ProdiRekapPage from './pages/ProdiRekapPage';
+import ProdiDetailValidasiPage from './pages/ProdiDetailValidasiPage';
 
-function App() {
-  const [count, setCount] = useState(0)
+const ROLE_HOME = {
+  ADMIN: '/admin/dashboard',
+  DOSEN: '/dosen/dashboard',
+  MAHASISWA: '/mahasiswa/dashboard',
+  PRODI: '/prodi/dashboard',
+};
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+function RequireRole({ role, children }) {
+  const { currentUser } = useApp();
+  if (!currentUser) return <Navigate to="/login" replace />;
+  if (currentUser.role !== role) {
+    return <Navigate to={ROLE_HOME[currentUser.role] || '/login'} replace />;
+  }
+  return children;
 }
 
-export default App
+function RootRedirect() {
+  const { currentUser } = useApp();
+  if (!currentUser) return <Navigate to="/login" replace />;
+  return <Navigate to={ROLE_HOME[currentUser.role] || '/login'} replace />;
+}
+
+export default function App() {
+  return (
+    <AppProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<RootRedirect />} />
+          <Route path="/login" element={<LoginPage />} />
+
+          {/* Admin */}
+          <Route
+            path="/admin/dashboard"
+            element={
+              <RequireRole role="ADMIN">
+                <AdminDashboardPage />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/admin/pengguna"
+            element={
+              <RequireRole role="ADMIN">
+                <AdminUsersPage />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/admin/plotting"
+            element={
+              <RequireRole role="ADMIN">
+                <AdminPlottingPage />
+              </RequireRole>
+            }
+          />
+
+          {/* Dosen Pembimbing */}
+          <Route
+            path="/dosen/dashboard"
+            element={
+              <RequireRole role="DOSEN">
+                <DosenDashboardPage />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/dosen/slot"
+            element={
+              <RequireRole role="DOSEN">
+                <DosenSlotsPage />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/dosen/logbook"
+            element={
+              <RequireRole role="DOSEN">
+                <DosenReviewLogbookPage />
+              </RequireRole>
+            }
+          />
+
+          {/* Mahasiswa */}
+          <Route
+            path="/mahasiswa/dashboard"
+            element={
+              <RequireRole role="MAHASISWA">
+                <MahasiswaDashboardPage />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/mahasiswa/pesan-slot"
+            element={
+              <RequireRole role="MAHASISWA">
+                <MahasiswaPesanSlotPage />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/mahasiswa/logbook"
+            element={
+              <RequireRole role="MAHASISWA">
+                <MahasiswaLogbookPage />
+              </RequireRole>
+            }
+          />
+
+          {/* Koordinator Prodi */}
+          <Route
+            path="/prodi/dashboard"
+            element={
+              <RequireRole role="PRODI">
+                <ProdiDashboardPage />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/prodi/rekap"
+            element={
+              <RequireRole role="PRODI">
+                <ProdiRekapPage />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/prodi/validasi/:id"
+            element={
+              <RequireRole role="PRODI">
+                <ProdiDetailValidasiPage />
+              </RequireRole>
+            }
+          />
+
+          <Route path="*" element={<RootRedirect />} />
+        </Routes>
+      </BrowserRouter>
+    </AppProvider>
+  );
+}

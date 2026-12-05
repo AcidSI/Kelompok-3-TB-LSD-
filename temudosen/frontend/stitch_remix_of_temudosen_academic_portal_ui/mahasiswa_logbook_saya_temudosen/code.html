@@ -1,0 +1,495 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-primary":"#ffffff","outline-variant":"#c3c6d7","primary-container":"#2563eb","on-primary-fixed":"#00174b","secondary":"#006a61","background":"#faf8ff","surface-container":"#eaedff","secondary-container":"#86f2e4","inverse-primary":"#b4c5ff","on-tertiary-fixed-variant":"#3323cc","surface-tint":"#0053db","on-secondary":"#ffffff","inverse-on-surface":"#eef0ff","on-background":"#131b2e","surface-bright":"#faf8ff","inverse-surface":"#283044","secondary-fixed-dim":"#6bd8cb","on-primary-fixed-variant":"#003ea8","on-tertiary":"#ffffff","surface-container-high":"#e2e7ff","on-secondary-fixed":"#00201d","on-secondary-container":"#006f66","surface-container-low":"#f2f3ff","error-container":"#ffdad6","tertiary-fixed":"#e2dfff","on-error-container":"#93000a","surface-container-highest":"#dae2fd","tertiary-container":"#5d55f3","primary-fixed":"#dbe1ff","on-surface":"#131b2e","primary":"#004ac6","error":"#ba1a1a","surface-container-lowest":"#ffffff","on-error":"#ffffff","tertiary-fixed-dim":"#c3c0ff","surface-variant":"#dae2fd","primary-fixed-dim":"#b4c5ff","outline":"#737686","on-surface-variant":"#434655","tertiary":"#4338d9","on-primary-container":"#eeefff","secondary-fixed":"#89f5e7","surface":"#faf8ff","on-secondary-fixed-variant":"#005049","on-tertiary-fixed":"#0f0069","on-tertiary-container":"#f2eeff","surface-dim":"#d2d9f4"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-sm":"0.5rem","margin-mobile":"1rem",margin:"2rem","gutter-mobile":"1rem","space-lg":"1.5rem",gutter:"1.5rem","space-xl":"2rem","space-xs":"0.25rem","space-md":"1rem"},fontFamily:{"body-lg":["Inter"],"headline-lg":["Inter"],"label-sm":["Inter"],"headline-md":["Inter"],"body-sm":["Inter"],"headline-lg-mobile":["Inter"],"body-md":["Inter"],"headline-sm":["Inter"],display:["Inter"],"title-md":["Inter"],"code-mono":["JetBrains Mono"],"label-md":["Inter"]},fontSize:{"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"headline-lg":["30px",{lineHeight:"38px",letterSpacing:"-0.02em",fontWeight:"600"}],"label-sm":["11px",{lineHeight:"16px",letterSpacing:"0.025em",fontWeight:"600"}],"headline-md":["22px",{lineHeight:"28px",letterSpacing:"-0.015em",fontWeight:"600"}],"body-sm":["12px",{lineHeight:"18px",fontWeight:"400"}],"headline-lg-mobile":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"headline-sm":["18px",{lineHeight:"24px",letterSpacing:"-0.01em",fontWeight:"600"}],display:["36px",{lineHeight:"44px",letterSpacing:"-0.025em",fontWeight:"700"}],"title-md":["16px",{lineHeight:"24px",letterSpacing:"-0.005em",fontWeight:"600"}],"code-mono":["12px",{lineHeight:"16px",fontWeight:"400"}],"label-md":["13px",{lineHeight:"18px",letterSpacing:"0.005em",fontWeight:"500"}]}}}}</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-[1024px] w-60 bg-surface-container-lowest border-r border-outline-variant/30 z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.02)]" data-stitch-vh="h-[1024px]===h-screen"><div class="flex flex-col"><div class="w-full bg-primary-container py-2 text-center"><span class="font-label-sm text-label-sm font-semibold tracking-wider text-on-primary uppercase block">MAHASISWA</span></div><div class="p-space-md border-b border-outline-variant/20 flex items-center gap-space-sm"><div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[24px]">school</span></div><div class="flex flex-col"><span class="font-title-md text-title-md font-semibold text-on-surface leading-tight">TemuDosen</span><span class="font-body-sm text-body-sm text-on-surface-variant">Portal Mahasiswa</span></div></div><div class="px-space-md pt-space-lg"><div class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-xs mb-space-sm">MENU UTAMA</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-fixed/50 text-primary font-semibold font-title-md rounded-lg"><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Dashboard</span></a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="pesan-slot" href="#"><span class="material-symbols-outlined text-[20px]">calendar_month</span><span>Pesan Slot</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-2.5 transition-colors bg-primary-fixed/50 text-primary font-semibold font-title-md rounded-lg" data-path="logbook-saya" href="#"><span class="material-symbols-outlined text-[20px] text-primary">menu_book</span><span>Logbook Saya</span></a></nav></div></div><div class="p-space-md border-t border-outline-variant/20"><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-error font-label-md text-label-md hover:bg-error-container/30 transition-colors" data-path="logout" href="#"><span class="material-symbols-outlined text-[20px]">logout</span><span>Keluar</span></a></div></aside><div class="pl-60 min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen"><header class="fixed top-0 left-60 right-0 h-16 bg-surface-container-lowest border-b border-outline-variant/30 z-40 px-gutter flex items-center justify-between shadow-[0_1px_4px_rgba(0,0,0,0.02)]"><div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm"><span class="font-label-md text-label-md text-on-surface font-medium">Portal Akademik</span><span class="material-symbols-outlined text-[16px]">chevron_right</span><span class="font-label-md text-label-md text-outline">Mahasiswa</span></div><div class="flex items-center gap-space-md"><div class="flex flex-col text-right"><span class="font-title-md text-title-md text-on-surface leading-tight">Ahmad Fauzi</span><span class="font-code-mono text-code-mono text-outline">2104011912</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="w-full pt-16 bg-background flex-1"><div class="max-w-[1440px] mx-auto p-gutter"><div class="flex flex-col w-full">
+<!-- Top Academic Context Ribbon -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between pb-6 gap-4">
+<div class="flex flex-col">
+<div class="flex items-center gap-2 mb-1"><span class="font-code-mono text-code-mono uppercase tracking-wider text-outline">PORTAL TUGAS AKHIR</span></div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Logbook Bimbingan Skripsi</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+        Dokumentasi resmi progres konsultasi, catatan telaah, dan verifikasi kelayakan sidang sarjana.
+      </p>
+</div>
+<!-- Supervisor Badge & Quick Snapshot -->
+<div class="flex items-center gap-3 bg-surface-container-lowest p-3 rounded-xl shadow-sm">
+<div class="w-11 h-11 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">co_present</span>
+</div>
+<div class="flex flex-col pr-3">
+<span class="font-label-sm text-label-sm uppercase text-outline">Dosen Pembimbing</span>
+<span class="font-title-md text-title-md text-on-surface">Dr. Budi Santoso, M.Kom.</span>
+<span class="font-code-mono text-code-mono text-on-surface-variant">NIP. 197805122003121002</span>
+</div>
+</div>
+</div>
+<!-- 1. Top Progress Header Card -->
+<section class="w-full mb-8">
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm relative overflow-hidden">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+<!-- Metric & Progress Gauge -->
+<div class="flex-1 max-w-xl">
+<div class="flex items-baseline justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm font-semibold tracking-wider text-primary uppercase bg-primary-fixed/50 px-2 py-0.5 rounded">SYARAT SIDANG</span>
+<span class="font-title-md text-title-md text-on-surface font-semibold">Capaian Bimbingan: 5 / 8 Logbook ACC</span>
+</div>
+<span class="font-code-mono text-code-mono font-semibold text-primary">62.5%</span>
+</div>
+<!-- Visual Progress Bar -->
+<div class="w-full h-3 bg-surface-container-high rounded-full overflow-hidden p-0.5">
+<div class="h-full bg-primary-container rounded-full transition-all duration-500 ease-out" style="width: 62.5%;"></div>
+</div>
+<div class="flex justify-between items-center mt-2 text-outline font-code-mono text-code-mono">
+<span>Mulai (0)</span>
+<span>Target Sidang (8 ACC)</span>
+
+</div>
+</div>
+<!-- Academic Requirement Note -->
+<div class="md:max-w-md bg-surface-container-low rounded-lg p-4 flex gap-3 items-start">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">verified_user</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Ketentuan Kelayakan Sidang</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 leading-relaxed">
+              Minimal 8 logbook berstatus ACC diperlukan sebagai syarat kelayakan verifikasi pendaftaran sidang tugas akhir oleh Koordinator Prodi.
+            </p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-4 bg-surface-container-lowest rounded-xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"><div class="flex items-start gap-3"><div class="w-10 h-10 rounded-lg bg-amber-50 flex items-center justify-center text-amber-800 shrink-0"><span class="material-symbols-outlined text-[20px]">hourglass_top</span></div><div class="flex flex-col"><span class="font-title-md text-title-md text-on-surface">Status Kelayakan Sidang</span><span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Belum divalidasi Koordinator Prodi</span></div></div><span class="inline-flex items-center px-3 py-1 rounded-lg font-label-sm text-label-sm font-semibold uppercase bg-amber-100 text-amber-900 self-start sm:self-auto">Menunggu Validasi</span></div></section>
+<!-- 2. Form Pengisian Logbook Aktif (Desktop Split: Form Left 65%, Guidance Right 35%) -->
+<section class="w-full mb-10">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container animate-pulse"></span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Sesi Konsultasi Terbuka</h2>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 bg-surface-container rounded-lg font-code-mono text-code-mono text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-primary">schedule</span>
+<span>Sisa waktu pengisian: <strong class="text-primary font-semibold">20 jam</strong></span>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Main Form (65% width) -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-xl p-6 shadow-sm">
+<div class="pb-5 mb-5 bg-surface-container-low -mx-6 -mt-6 p-6 rounded-t-xl flex items-center justify-between">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm uppercase">Sesi Berjalan</span>
+
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Pengisian Logbook: Sesi Senin, 30 Nov 2026 (10:00 WIB)</h3>
+</div>
+<span class="bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm font-semibold px-2.5 py-1 rounded uppercase">STATUS: DIPESAN</span>
+</div>
+<form class="space-y-5" id="form-logbook" onsubmit="event.preventDefault(); submitLogbook();">
+<!-- Textarea: Catatan Revisi (Wajib) -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md font-semibold text-on-surface flex items-center gap-1" for="catatan-revisi">
+                Catatan Revisi &amp; Hasil Konsultasi
+                <span class="text-error font-bold">*</span>
+</label>
+<span class="font-code-mono text-code-mono text-outline" id="char-counter">0 / 1200 karakter</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Tuliskan poin pembahasan, hasil diskusi, dan progress perbaikan yang telah dilakukan.
+            </p>
+<textarea class="w-full p-3.5 bg-surface-container-lowest rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline/70 focus:outline-none focus:bg-surface-bright transition-all resize-y shadow-inner bg-surface-container-low/40" id="catatan-revisi" oninput="updateCount(this)" placeholder="Contoh: Telah menyelesaikan perbaikan pipeline ekstraksi fitur Haar Cascade pada data pelatihan, mendiskusikan penyesuaian bobot matriks evaluasi F1-Score bersama dosen, dan menyusun draf Bab 3 sub-bab 3.4..." required rows="6"></textarea>
+</div>
+<!-- Input: Tautan Draf Dokumen (Opsional) - NO PDF / NO UPLOAD -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface flex items-center gap-2" for="tautan-dokumen">
+<span>Tautan Draf Dokumen</span>
+<span class="font-label-sm text-label-sm text-outline font-normal">(Opsional)</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-outline text-[18px]">link</span>
+<input class="w-full pl-10 pr-3.5 py-2.5 bg-surface-container-low/40 rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline/70 focus:outline-none focus:bg-surface-bright transition-all shadow-inner" id="tautan-dokumen" placeholder="https://docs.google.com/document/d/..." type="url">
+</div>
+<span class="font-body-sm text-body-sm text-outline">
+              Pastikan tautan cloud document (Google Docs / Overleaf / Git repo) memiliki izin akses publik baca untuk dosen pembimbing.
+            </span>
+</div>
+<!-- Actions: Primary button ONLY, NO Simpan Draf -->
+<div class="pt-4 flex items-center justify-between">
+<div class="flex items-center gap-2 text-outline font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px]">lock_clock</span>
+<span>Pengisian akan dikunci otomatis setelah batas waktu 24 jam berakhir.</span>
+</div>
+<button class="px-5 py-2.5 bg-primary-container hover:bg-primary text-on-primary rounded-lg font-label-md text-label-md font-semibold inline-flex items-center gap-2 transition-all shadow-sm active:scale-95" id="btn-submit" type="submit">
+<span class="material-symbols-outlined text-[18px]">send</span>
+<span>Kirim Logbook</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Right Guidance & Academic Check (35% width) -->
+<div class="lg:col-span-4 flex flex-col gap-5">
+<div class="bg-surface-container-high/40 rounded-xl p-5">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline block mb-2">Informasi Bimbingan</span>
+<div class="space-y-2.5">
+
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="text-on-surface-variant">NIM Mahasiswa</span>
+<span class="font-code-mono text-code-mono text-on-surface">2104011912</span>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Waktu Mulai Sesi</span>
+<span class="font-code-mono text-code-mono text-on-surface">30 Nov 2026, 10:00 WIB</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Riwayat Sesi & Logbook Ahmad Fauzi -->
+<section class="w-full mb-12">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Riwayat Sesi &amp; Logbook</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+          Rekam jejak seluruh reservasi bimbingan, catatan revisi, dan pengesahan ACC dari pembimbing.
+        </p>
+</div>
+<div class="flex items-center gap-2 self-start sm:self-auto">
+<span class="font-label-sm text-label-sm text-outline uppercase">Total Konsultasi: 8 Pertemuan</span>
+</div>
+</div>
+<!-- Data Table Container -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3.5 px-4 font-semibold" scope="col">Waktu Mulai</th>
+<th class="py-3.5 px-4 font-semibold" scope="col">Status Sesi</th>
+<th class="py-3.5 px-4 font-semibold" scope="col">Status Logbook</th>
+<th class="py-3.5 px-4 font-semibold w-1/3" scope="col">Catatan Dosen</th>
+<th class="py-3.5 px-4 font-semibold text-right" scope="col">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container font-body-md text-body-md text-on-surface">
+<!-- Row 1: Kamis, 3 Des 2026 13:00 WIB -->
+<tr class="hover:bg-surface-container-lowest/70 transition-colors">
+<td class="py-4 px-4 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Kamis, 3 Des 2026</span>
+<span class="font-code-mono text-code-mono text-outline">13:00 WIB</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded font-label-sm text-label-sm font-semibold uppercase bg-amber-50 text-amber-800">
+                  DIPESAN
+                </span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap"><span class="inline-flex items-center gap-1 font-body-sm text-body-sm text-outline"><span class="material-symbols-outlined text-[14px]">lock</span><span>Terkunci</span></span></td>
+<td class="py-4 px-4 text-outline font-body-sm text-body-sm">
+                -
+              </td>
+<td class="py-4 px-4 text-right whitespace-nowrap">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-outline bg-surface-container-low px-2.5 py-1 rounded cursor-not-allowed">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+<span>Dibuka saat sesi dimulai</span>
+</span>
+</td>
+</tr>
+<!-- Row 2: Senin, 30 Nov 2026 10:00 WIB (Current Active) -->
+<tr class="bg-primary-fixed/20 hover:bg-primary-fixed/30 transition-colors">
+<td class="py-4 px-4 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Senin, 30 Nov 2026</span>
+<span class="font-code-mono text-code-mono text-primary font-medium">10:00 WIB</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded font-label-sm text-label-sm font-semibold uppercase bg-amber-50 text-amber-800">
+                  DIPESAN
+                </span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap"><span class="font-body-sm text-body-sm text-outline italic">Belum diisi</span></td>
+<td class="py-4 px-4 text-outline-variant font-body-sm text-body-sm italic">
+                Belum ada telaah
+              </td>
+<td class="py-4 px-4 text-right whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 bg-primary text-on-primary rounded-lg font-label-sm text-label-sm font-semibold shadow-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-on-primary animate-ping"></span>
+<span>Sedang Mengisi</span>
+</span>
+</td>
+</tr>
+<!-- Row 3: Senin, 23 Nov 2026 10:00 WIB (REVISI) -->
+<tr class="hover:bg-surface-container-low/40 transition-colors bg-orange-500/5">
+<td class="py-4 px-4 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Senin, 23 Nov 2026</span>
+<span class="font-code-mono text-code-mono text-outline">10:00 WIB</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded font-label-sm text-label-sm font-semibold uppercase bg-amber-50 text-amber-800">
+                  DIPESAN
+                </span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded font-label-sm text-label-sm font-semibold uppercase bg-orange-100 text-orange-800">
+                  REVISI
+                </span>
+</td>
+<td class="py-4 px-4 text-on-surface font-body-sm text-body-sm"><div class="flex flex-col gap-1"><div class="text-on-surface-variant font-body-sm"><span class="font-label-sm font-semibold text-outline uppercase text-[11px] block">Catatan Mahasiswa:</span>Analisis performa model klasifikasi data sensor dengan variasi hyperparameter XGBoost.</div><div class="text-on-surface font-body-sm"><span class="font-label-sm font-semibold text-orange-800 uppercase text-[11px] block mt-0.5">Catatan Dosen:</span>Perbaiki metodologi segmentasi fitur citra dan analisis korelasi data uji sebelum lanjut ke bab 4.</div></div></td>
+<td class="py-4 px-4 text-right whitespace-nowrap">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 bg-surface-container-lowest text-primary hover:bg-primary-fixed rounded-lg font-label-md text-label-md font-semibold transition-all shadow-xs" onclick="openRevisiModal(&#39;Senin, 23 Nov 2026&#39;)" type="button">
+<span class="material-symbols-outlined text-[16px]">edit_note</span>
+<span>Perbaiki</span>
+</button>
+</td>
+</tr>
+<!-- Row 4: Senin, 16 Nov 2026 10:00 WIB (ACC) -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-4 px-4 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Senin, 16 Nov 2026</span>
+<span class="font-code-mono text-code-mono text-outline">10:00 WIB</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded font-label-sm text-label-sm font-semibold uppercase bg-emerald-100 text-emerald-900">
+                  SELESAI
+                </span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded font-label-sm text-label-sm font-semibold uppercase bg-emerald-50 text-emerald-700">
+                  ACC
+                </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant font-body-sm text-body-sm">
+                Metode pra-pemrosesan data sudah valid dan disetujui.
+              </td>
+<td class="py-4 px-4 text-right whitespace-nowrap">
+<button class="inline-flex items-center gap-1 px-3 py-1 bg-surface-container-low hover:bg-surface-container text-on-surface rounded-lg font-label-sm text-label-sm font-medium transition-colors" onclick="openDetailModal(&#39;Senin, 16 Nov 2026&#39;, &#39;ACC&#39;, &#39;Metode pra-pemrosesan data sudah valid dan disetujui.&#39;)" type="button">
+<span class="material-symbols-outlined text-[14px]">visibility</span>
+<span>Detail</span>
+</button>
+</td>
+</tr>
+<!-- Row 5: Senin, 9 Nov 2026 10:00 WIB (ACC) -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-4 px-4 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Senin, 9 Nov 2026</span>
+<span class="font-code-mono text-code-mono text-outline">10:00 WIB</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded font-label-sm text-label-sm font-semibold uppercase bg-emerald-100 text-emerald-900">
+                  SELESAI
+                </span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded font-label-sm text-label-sm font-semibold uppercase bg-emerald-50 text-emerald-700">
+                  ACC
+                </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant font-body-sm text-body-sm">
+                Perumusan masalah dan batasan studi telah disesuaikan.
+              </td>
+<td class="py-4 px-4 text-right whitespace-nowrap">
+<button class="inline-flex items-center gap-1 px-3 py-1 bg-surface-container-low hover:bg-surface-container text-on-surface rounded-lg font-label-sm text-label-sm font-medium transition-colors" onclick="openDetailModal(&#39;Senin, 9 Nov 2026&#39;, &#39;ACC&#39;, &#39;Perumusan masalah dan batasan studi telah disesuaikan.&#39;)" type="button">
+<span class="material-symbols-outlined text-[14px]">visibility</span>
+<span>Detail</span>
+</button>
+</td>
+</tr>
+<!-- Row 6: Senin, 2 Nov 2026 10:00 WIB (ACC) -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-4 px-4 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Senin, 2 Nov 2026</span>
+<span class="font-code-mono text-code-mono text-outline">10:00 WIB</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded font-label-sm text-label-sm font-semibold uppercase bg-emerald-100 text-emerald-900">
+                  SELESAI
+                </span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded font-label-sm text-label-sm font-semibold uppercase bg-emerald-50 text-emerald-700">
+                  ACC
+                </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant font-body-sm text-body-sm">
+                Kajian pustaka dan telaah penelitian terdahulu memadai.
+              </td>
+<td class="py-4 px-4 text-right whitespace-nowrap">
+<button class="inline-flex items-center gap-1 px-3 py-1 bg-surface-container-low hover:bg-surface-container text-on-surface rounded-lg font-label-sm text-label-sm font-medium transition-colors" onclick="openDetailModal(&#39;Senin, 2 Nov 2026&#39;, &#39;ACC&#39;, &#39;Kajian pustaka dan telaah penelitian terdahulu memadai.&#39;)" type="button">
+<span class="material-symbols-outlined text-[14px]">visibility</span>
+<span>Detail</span>
+</button>
+</td>
+</tr>
+<!-- Row 7: Senin, 26 Okt 2026 10:00 WIB (ACC) -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-4 px-4 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Senin, 26 Okt 2026</span>
+<span class="font-code-mono text-code-mono text-outline">10:00 WIB</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded font-label-sm text-label-sm font-semibold uppercase bg-emerald-100 text-emerald-900">
+                  SELESAI
+                </span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded font-label-sm text-label-sm font-semibold uppercase bg-emerald-50 text-emerald-700">
+                  ACC
+                </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant font-body-sm text-body-sm">
+                Identifikasi variabel penelitian sudah lengkap.
+              </td>
+<td class="py-4 px-4 text-right whitespace-nowrap">
+<button class="inline-flex items-center gap-1 px-3 py-1 bg-surface-container-low hover:bg-surface-container text-on-surface rounded-lg font-label-sm text-label-sm font-medium transition-colors" onclick="openDetailModal(&#39;Senin, 26 Okt 2026&#39;, &#39;ACC&#39;, &#39;Identifikasi variabel penelitian sudah lengkap.&#39;)" type="button">
+<span class="material-symbols-outlined text-[14px]">visibility</span>
+<span>Detail</span>
+</button>
+</td>
+</tr>
+<!-- Row 8: Senin, 19 Okt 2026 10:00 WIB (ACC) -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-4 px-4 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Senin, 19 Okt 2026</span>
+<span class="font-code-mono text-code-mono text-outline">10:00 WIB</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded font-label-sm text-label-sm font-semibold uppercase bg-emerald-100 text-emerald-900">
+                  SELESAI
+                </span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded font-label-sm text-label-sm font-semibold uppercase bg-emerald-50 text-emerald-700">
+                  ACC
+                </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant font-body-sm text-body-sm">
+                Inisiasi outline tugas akhir disetujui.
+              </td>
+<td class="py-4 px-4 text-right whitespace-nowrap">
+<button class="inline-flex items-center gap-1 px-3 py-1 bg-surface-container-low hover:bg-surface-container text-on-surface rounded-lg font-label-sm text-label-sm font-medium transition-colors" onclick="openDetailModal(&#39;Senin, 19 Okt 2026&#39;, &#39;ACC&#39;, &#39;Inisiasi outline tugas akhir disetujui.&#39;)" type="button">
+<span class="material-symbols-outlined text-[14px]">visibility</span>
+<span>Detail</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Business Rule Information Footer -->
+<div class="p-4 bg-surface-container-low/60 flex items-center justify-between text-body-sm font-body-sm text-outline">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">rule</span>
+<span>Catatan Sistem: Status Sesi otomatis berubah menjadi <strong>Selesai</strong> hanya saat Logbook berstatus <strong>ACC</strong>.</span>
+</div>
+<span class="font-code-mono text-code-mono">Sinkronisasi Terakhir: 30 Nov 2026 14:00 WIB</span>
+</div>
+</div>
+</section>
+<!-- Interactive Modal / Slide-over for Detail View -->
+<div class="fixed inset-0 z-50 hidden bg-inverse-surface/40 backdrop-blur-xs flex items-center justify-center p-4" id="modal-container">
+<div class="bg-surface-container-lowest rounded-xl max-w-lg w-full p-6 shadow-xl relative animate-in fade-in zoom-in-95 duration-200">
+<div class="flex items-center justify-between pb-4 mb-4">
+<div>
+<span class="font-label-sm text-label-sm uppercase text-outline" id="modal-subtitle">Detail Logbook</span>
+<h3 class="font-title-md text-title-md text-on-surface" id="modal-title">Sesi Bimbingan</h3>
+</div>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-outline" onclick="closeModal()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="space-y-4">
+<div>
+<span class="font-label-sm text-label-sm uppercase text-outline block mb-1">Catatan Telaah Dosen:</span>
+<div class="p-3.5 bg-surface-container-low rounded-lg font-body-md text-body-md text-on-surface" id="modal-notes"></div>
+</div>
+
+</div>
+<div class="pt-5 mt-5 flex justify-end">
+<button class="px-4 py-2 bg-surface-container hover:bg-surface-container-high text-on-surface rounded-lg font-label-md text-label-md font-semibold" onclick="closeModal()" type="button">
+          Tutup
+        </button>
+</div>
+</div>
+</div>
+<script>
+    function updateCount(el) {
+      const len = el.value.length;
+      const counter = document.getElementById('char-counter');
+      if (counter) {
+        counter.textContent = `${len} / 1200 karakter`;
+      }
+    }
+
+    function submitLogbook() {
+      const textarea = document.getElementById('catatan-revisi');
+      const submitBtn = document.getElementById('btn-submit');
+      if (!textarea || textarea.value.trim().length === 0) {
+        alert('Mohon isi catatan revisi dan hasil konsultasi bimbingan.');
+        return;
+      }
+      
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `
+        <span class="material-symbols-outlined animate-spin text-[18px]">progress_activity</span>
+        <span>Mengirim...</span>
+      `;
+
+      setTimeout(() => {
+        alert('Logbook sesi 30 Nov 2026 berhasil dikirim! Menunggu telaah dan verifikasi ACC oleh Dr. Budi Santoso, M.Kom.');
+        submitBtn.innerHTML = `
+          <span class="material-symbols-outlined text-[18px]">check</span>
+          <span>Terkirim</span>
+        `;
+        submitBtn.classList.remove('bg-primary-container');
+        submitBtn.classList.add('bg-secondary', 'text-on-secondary');
+      }, 700);
+    }
+
+    function openDetailModal(date, status, notes) {
+      const modal = document.getElementById('modal-container');
+      document.getElementById('modal-title').textContent = date;
+      document.getElementById('modal-subtitle').textContent = `Status Logbook: ${status}`;
+      document.getElementById('modal-notes').textContent = notes;
+      modal.classList.remove('hidden');
+    }
+
+    function openRevisiModal(date) {
+      const modal = document.getElementById('modal-container');
+      document.getElementById('modal-title').textContent = `Perbaikan Sesi: ${date}`;
+      document.getElementById('modal-subtitle').textContent = 'Instruksi Revisi Dosen';
+      document.getElementById('modal-notes').innerHTML = `
+        <strong>Catatan:</strong> Perbaiki metodologi segmentasi fitur citra dan analisis korelasi data uji sebelum lanjut ke bab 4.<br/><br/>
+        <span class="text-primary font-medium">Silakan cantumkan pembaharuan tautan dokumen riset atau catatan perbaikan pada formulir sesi aktif di atas.</span>
+      `;
+      modal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('modal-container');
+      modal.classList.add('hidden');
+    }
+  </script>
+</div></div></main></div>
+
+
+
+
+
+
+
+
+
+</body></html>

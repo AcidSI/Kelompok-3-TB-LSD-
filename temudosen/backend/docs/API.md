@@ -190,6 +190,10 @@ USER_NOT_FOUND`; `409 CANNOT_DEACTIVATE_SELF`.
 `nama_mahasiswa`, `nim`, `dosen_id`, `nama_dosen`, `nip`,
 `tanggal_penetapan`, dan `status_aktif`.
 
+`GET /admin/plotting/belum-diplot` mengembalikan mahasiswa aktif yang belum
+memiliki plotting aktif. Respons `200`: `{ "data": [...] }`; item berisi
+`user_id`, `nama`, `email`, dan `nim`.
+
 `POST /admin/plotting` membuat plotting pertama kali. `POST
 /admin/plotting/:mhsId/pindah` memindahkan mahasiswa ke dosen baru.
 
@@ -265,8 +269,10 @@ Error umum pembuatan slot: `400 INVALID_DATETIME` atau `SLOT_TIME_NOT_FUTURE`;
 `MENUNGGU_ACC`, `ACC`, atau `REVISI`. Respons `200`: `{ "data": [...] }`.
 Item berisi `logbook_id`, `slot_id`, `mahasiswa_id`, `nama_mahasiswa`, `nim`,
 `waktu_mulai`, `status_slot`, `catatan_revisi`, `catatan_dosen`, `tautan_draf`,
-`tanggal_isi`, `status_acc`, dan `bisa_acc`. `bisa_acc` bernilai false jika
-dosen bukan pembimbing aktif.
+`tanggal_isi`, `status_acc`, dan `bisa_review`. `bisa_review` bernilai true
+hanya jika logbook masih berstatus `MENUNGGU_ACC`, slot masih `DIPESAN`, dan
+dosen tersebut merupakan pembimbing aktif mahasiswa. Nilai ini dapat dipakai
+frontend untuk mengaktifkan tombol ACC dan Revisi.
 
 `PATCH /dosen/logbook/:id/review` meninjau logbook yang masih menunggu.
 
@@ -317,6 +323,13 @@ pembimbing aktif mahasiswa. Respons `200`: `{ "data": [...] }`; item berisi
 `slot_id`, `dosen_id`, `nama_dosen`, `nip`, `waktu_mulai`, dan `status_slot`.
 Jika belum memiliki pembimbing aktif, responsnya `409 NO_ACTIVE_SUPERVISOR`.
 
+`GET /mahasiswa/sesi` menampilkan sesi milik mahasiswa yang berstatus
+`DIPESAN`, `SELESAI`, atau `TIDAK_HADIR`. Sesi mendatang yang masih dipesan
+diurutkan lebih dulu. Respons `200`: `{ "data": [...] }`; setiap item berisi
+`slot_id`, `dosen_id`, `nama_dosen`, `nip`, `waktu_mulai`, `status_slot`,
+`logbook_id`, `status_acc`, `catatan_dosen`, dan `tautan_draf`. Kolom logbook
+bernilai `null` bila belum ada logbook.
+
 `POST /mahasiswa/slot/:id/booking` tidak memerlukan body. Respons `200`:
 `{ "data": { "slot_id", "dosen_id", "mahasiswa_id", "waktu_mulai",
 "status_slot" } }`. Booking bersifat atomik; slot hanya dapat dipesan satu
@@ -330,6 +343,12 @@ Error booking umum: `404 SLOT_NOT_FOUND`; `409 SLOT_NOT_AVAILABLE`,
 `SLOT_ALREADY_BOOKED`, atau `SLOT_TIME_PASSED`.
 
 ### Progres dan logbook
+
+`GET /mahasiswa/logbook` menampilkan seluruh logbook milik mahasiswa yang
+sedang login, terbaru lebih dulu. Respons `200`: `{ "data": [...] }`; setiap
+item berisi `logbook_id`, `slot_id`, `mahasiswa_id`, `dosen_id`, `nama_dosen`,
+`nip`, `waktu_mulai`, `status_slot`, `catatan_revisi`, `catatan_dosen`,
+`tautan_draf`, `tanggal_isi`, dan `status_acc`.
 
 `GET /mahasiswa/progres` mengembalikan:
 

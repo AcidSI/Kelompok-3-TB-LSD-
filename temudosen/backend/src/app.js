@@ -5,6 +5,7 @@ const authRoutes = require('./routes/authRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const dosenRoutes = require('./routes/dosenRoutes');
 const mahasiswaRoutes = require('./routes/mahasiswaRoutes');
+const prodiRoutes = require('./routes/prodiRoutes');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 const { pool } = require('./config/database');
 
@@ -23,6 +24,7 @@ app.use('/auth', authRoutes);
 app.use('/admin', adminRoutes);
 app.use('/dosen', dosenRoutes);
 app.use('/mahasiswa', mahasiswaRoutes);
+app.use('/prodi', prodiRoutes);
 app.use(notFound);
 app.use(errorHandler);
 

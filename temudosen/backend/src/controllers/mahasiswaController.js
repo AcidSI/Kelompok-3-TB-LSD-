@@ -2,6 +2,12 @@ const AppError = require('../lib/errors');
 const { parseId, requireObject } = require('../lib/validators');
 const slotService = require('../services/slotService');
 const logbookService = require('../services/logbookService');
+const prodiService = require('../services/prodiService');
+
+async function getProgress(req, res) {
+  const progress = await prodiService.getStudentProgress(req.user.user_id);
+  res.json({ data: progress });
+}
 
 async function listAvailableSlots(req, res) {
   const rows = await slotService.listAvailableForStudent(req.user.user_id);
@@ -37,6 +43,7 @@ async function resubmitLogbook(req, res) {
 }
 
 module.exports = {
+  getProgress,
   listAvailableSlots,
   bookSlot,
   listNotifications,

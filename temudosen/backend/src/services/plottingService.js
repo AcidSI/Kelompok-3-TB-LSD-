@@ -61,6 +61,22 @@ async function listHistory() {
   return rows;
 }
 
+async function listUnassignedStudents() {
+  const [rows] = await pool.execute(
+    `SELECT m.user_id, m.nama, m.email, m.no_identitas AS nim
+     FROM \`user\` m
+     WHERE m.role = 'MAHASISWA'
+       AND m.status_aktif = 1
+       AND NOT EXISTS (
+         SELECT 1
+         FROM plotting_pembimbing p
+         WHERE p.mahasiswa_id = m.user_id AND p.status_aktif = 1
+       )
+     ORDER BY m.nama, m.user_id`,
+  );
+  return rows;
+}
+
 async function create(mahasiswaIdInput, dosenIdInput, dateInput) {
   const mahasiswaId = parseId(mahasiswaIdInput, 'mahasiswa_id');
   const dosenId = parseId(dosenIdInput, 'dosen_id');
@@ -146,4 +162,4 @@ async function getById(plottingId) {
   return rows[0] || null;
 }
 
-module.exports = { listActive, listHistory, create, move };
+module.exports = { listActive, listHistory, listUnassignedStudents, create, move };

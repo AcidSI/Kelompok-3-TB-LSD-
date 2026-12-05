@@ -14,6 +14,11 @@ async function listAvailableSlots(req, res) {
   res.json({ data: rows });
 }
 
+async function listBookedSessions(req, res) {
+  const rows = await slotService.listBookedForStudent(req.user.user_id);
+  res.json({ data: rows });
+}
+
 async function bookSlot(req, res) {
   const slotId = parseId(req.params.id, 'slot_id');
   const slot = await slotService.book(req.user.user_id, slotId);
@@ -22,6 +27,11 @@ async function bookSlot(req, res) {
 
 async function listNotifications(req, res) {
   const rows = await slotService.listNotifications(req.user.user_id);
+  res.json({ data: rows });
+}
+
+async function listLogbooks(req, res) {
+  const rows = await logbookService.listForStudent(req.user.user_id);
   res.json({ data: rows });
 }
 
@@ -45,8 +55,10 @@ async function resubmitLogbook(req, res) {
 module.exports = {
   getProgress,
   listAvailableSlots,
+  listBookedSessions,
   bookSlot,
   listNotifications,
+  listLogbooks,
   createLogbook,
   resubmitLogbook,
 };

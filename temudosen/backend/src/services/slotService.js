@@ -137,6 +137,33 @@ async function listAvailableForStudent(mahasiswaIdInput) {
   return rows;
 }
 
+async function listBookedForStudent(mahasiswaIdInput) {
+  const mahasiswaId = parseId(mahasiswaIdInput, 'mahasiswa_id');
+  const [rows] = await pool.execute(
+    `SELECT s.slot_id, s.dosen_id, d.nama AS nama_dosen,
+            d.no_identitas AS nip, s.waktu_mulai, s.status_slot,
+            l.logbook_id, l.status_acc, l.catatan_dosen, l.tautan_draf
+     FROM slot_bimbingan s
+     JOIN \`user\` d ON d.user_id = s.dosen_id
+     LEFT JOIN logbook l ON l.slot_id = s.slot_id
+     WHERE s.mahasiswa_id = ?
+       AND s.status_slot IN ('DIPESAN', 'SELESAI', 'TIDAK_HADIR')
+     ORDER BY
+       CASE
+         WHEN s.status_slot = 'DIPESAN' AND s.waktu_mulai >= NOW() THEN 0
+         ELSE 1
+       END,
+       CASE
+         WHEN s.status_slot = 'DIPESAN' AND s.waktu_mulai >= NOW()
+           THEN s.waktu_mulai
+         ELSE NULL
+       END,
+       s.waktu_mulai DESC, s.slot_id DESC`,
+    [mahasiswaId],
+  );
+  return rows;
+}
+
 async function book(mahasiswaIdInput, slotIdInput) {
   const mahasiswaId = parseId(mahasiswaIdInput, 'mahasiswa_id');
   const slotId = parseId(slotIdInput, 'slot_id');
@@ -327,6 +354,7 @@ module.exports = {
   create,
   listForSupervisor,
   listAvailableForStudent,
+  listBookedForStudent,
   book,
   cancel,
   markNoShow,

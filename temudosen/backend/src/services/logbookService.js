@@ -104,6 +104,23 @@ async function resubmit(mahasiswaIdInput, logbookIdInput, body) {
   return getById(logbookId);
 }
 
+async function listForStudent(mahasiswaIdInput) {
+  const mahasiswaId = parseId(mahasiswaIdInput, 'mahasiswa_id');
+  const [rows] = await pool.execute(
+    `SELECT l.logbook_id, l.slot_id, s.mahasiswa_id, s.dosen_id,
+            d.nama AS nama_dosen, d.no_identitas AS nip, s.waktu_mulai,
+            s.status_slot, l.catatan_revisi, l.catatan_dosen, l.tautan_draf,
+            l.tanggal_isi, l.status_acc
+     FROM logbook l
+     JOIN slot_bimbingan s ON s.slot_id = l.slot_id
+     JOIN \`user\` d ON d.user_id = s.dosen_id
+     WHERE s.mahasiswa_id = ?
+     ORDER BY l.tanggal_isi DESC, l.logbook_id DESC`,
+    [mahasiswaId],
+  );
+  return rows;
+}
+
 async function listForSupervisor(dosenIdInput, statusInput) {
   const dosenId = parseId(dosenIdInput, 'dosen_id');
   const conditions = ['s.dosen_id = ?'];
@@ -122,13 +139,15 @@ async function listForSupervisor(dosenIdInput, statusInput) {
             m.no_identitas AS nim, s.waktu_mulai, s.status_slot,
             l.catatan_revisi, l.catatan_dosen, l.tautan_draf,
             l.tanggal_isi, l.status_acc,
-            EXISTS (
+            CASE WHEN l.status_acc = 'MENUNGGU_ACC'
+                   AND s.status_slot = 'DIPESAN'
+                   AND EXISTS (
               SELECT 1
               FROM plotting_pembimbing p
               WHERE p.mahasiswa_id = s.mahasiswa_id
                 AND p.dosen_id = s.dosen_id
                 AND p.status_aktif = 1
-            ) AS bisa_acc
+            ) THEN 1 ELSE 0 END AS bisa_review
      FROM logbook l
      JOIN slot_bimbingan s ON s.slot_id = l.slot_id
      JOIN \`user\` m ON m.user_id = s.mahasiswa_id
@@ -136,7 +155,7 @@ async function listForSupervisor(dosenIdInput, statusInput) {
      ORDER BY l.tanggal_isi DESC, l.logbook_id DESC`,
     values,
   );
-  return rows.map((row) => ({ ...row, bisa_acc: Number(row.bisa_acc) === 1 }));
+  return rows.map((row) => ({ ...row, bisa_review: Number(row.bisa_review) === 1 }));
 }
 
 async function review(dosenIdInput, logbookIdInput, body) {
@@ -206,4 +225,4 @@ async function review(dosenIdInput, logbookIdInput, body) {
   return getById(logbookId);
 }
 
-module.exports = { create, resubmit, listForSupervisor, review };
+module.exports = { create, resubmit, listForStudent, listForSupervisor, review };

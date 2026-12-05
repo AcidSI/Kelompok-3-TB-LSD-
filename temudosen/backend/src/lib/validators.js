@@ -223,6 +223,44 @@ function validateReviewInput(body) {
   return { status_acc: body.status_acc, catatan_dosen: catatanDosen };
 }
 
+function validateProdiRecapFilters(query) {
+  const filters = {};
+
+  if (query.dosen_id !== undefined) {
+    filters.dosen_id = parseId(query.dosen_id, 'dosen_id');
+  }
+
+  if (query.status_validasi_prodi !== undefined) {
+    if (!['BELUM_LAYAK', 'LAYAK_SIDANG'].includes(query.status_validasi_prodi)) {
+      throw new AppError(400, 'INVALID_VALIDATION_STATUS', 'Filter status_validasi_prodi tidak valid.');
+    }
+    filters.status_validasi_prodi = query.status_validasi_prodi;
+  }
+
+  return filters;
+}
+
+function validateProdiValidationInput(body) {
+  requireObject(body);
+
+  if (!['BELUM_LAYAK', 'LAYAK_SIDANG'].includes(body.status_layak)) {
+    throw new AppError(400, 'INVALID_VALIDATION_STATUS', 'status_layak harus BELUM_LAYAK atau LAYAK_SIDANG.');
+  }
+
+  let catatanProdi = null;
+  if (body.catatan_prodi !== undefined && body.catatan_prodi !== null) {
+    if (typeof body.catatan_prodi !== 'string') {
+      throw new AppError(400, 'INVALID_VALIDATION_NOTE', 'catatan_prodi harus berupa teks.');
+    }
+    catatanProdi = body.catatan_prodi.trim() || null;
+    if (catatanProdi && catatanProdi.length > 10000) {
+      throw new AppError(400, 'INVALID_VALIDATION_NOTE', 'catatan_prodi maksimal 10000 karakter.');
+    }
+  }
+
+  return { status_layak: body.status_layak, catatan_prodi: catatanProdi };
+}
+
 function validateSlotStatus(value) {
   if (typeof value !== 'string' || !slotStatuses.has(value)) {
     throw new AppError(400, 'INVALID_SLOT_STATUS', 'Filter status_slot tidak valid.');
@@ -277,6 +315,8 @@ module.exports = {
   validateDateTime,
   validateLogbookInput,
   validateReviewInput,
+  validateProdiRecapFilters,
+  validateProdiValidationInput,
   validateSlotStatus,
   parseId,
   parseStatus,

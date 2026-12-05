@@ -1,6 +1,13 @@
 const AppError = require('./errors');
 
 const editableRoles = new Set(['DOSEN', 'MAHASISWA', 'PRODI']);
+const slotStatuses = new Set([
+  'TERSEDIA',
+  'DIPESAN',
+  'DIBATALKAN',
+  'SELESAI',
+  'TIDAK_HADIR',
+]);
 
 function requireObject(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) {
@@ -119,6 +126,110 @@ function validateDate(value) {
   return value;
 }
 
+function validateDateTime(value) {
+  if (typeof value !== 'string') {
+    throw new AppError(400, 'INVALID_DATETIME', 'waktu_mulai wajib berformat tanggal dan waktu lokal.');
+  }
+
+  const match = value.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?$/);
+  if (!match) {
+    throw new AppError(
+      400,
+      'INVALID_DATETIME',
+      'waktu_mulai harus berformat YYYY-MM-DD HH:mm[:ss] tanpa zona waktu.',
+    );
+  }
+
+  const [, year, month, day, hour, minute, second = '00'] = match;
+  const date = new Date(Date.UTC(
+    Number(year),
+    Number(month) - 1,
+    Number(day),
+    Number(hour),
+    Number(minute),
+    Number(second),
+  ));
+
+  if (
+    date.getUTCFullYear() !== Number(year) ||
+    date.getUTCMonth() !== Number(month) - 1 ||
+    date.getUTCDate() !== Number(day) ||
+    date.getUTCHours() !== Number(hour) ||
+    date.getUTCMinutes() !== Number(minute) ||
+    date.getUTCSeconds() !== Number(second)
+  ) {
+    throw new AppError(400, 'INVALID_DATETIME', 'waktu_mulai bukan tanggal dan waktu yang valid.');
+  }
+
+  return `${year}-${month}-${day} ${hour}:${minute}:${second}`;
+}
+
+function validateLogbookInput(body) {
+  requireObject(body);
+
+  if (typeof body.catatan_revisi !== 'string') {
+    throw new AppError(400, 'INVALID_LOGBOOK', 'catatan_revisi wajib diisi.');
+  }
+
+  const catatanRevisi = body.catatan_revisi.trim();
+  if (catatanRevisi.length === 0 || catatanRevisi.length > 10000) {
+    throw new AppError(400, 'INVALID_LOGBOOK', 'catatan_revisi harus berisi 1 sampai 10000 karakter.');
+  }
+
+  let tautanDraf = null;
+  if (body.tautan_draf !== undefined && body.tautan_draf !== null && body.tautan_draf !== '') {
+    if (typeof body.tautan_draf !== 'string') {
+      throw new AppError(400, 'INVALID_DRAFT_LINK', 'tautan_draf harus berupa URL HTTP atau HTTPS.');
+    }
+
+    tautanDraf = body.tautan_draf.trim();
+    let url;
+    try {
+      url = new URL(tautanDraf);
+    } catch (error) {
+      throw new AppError(400, 'INVALID_DRAFT_LINK', 'tautan_draf harus berupa URL HTTP atau HTTPS.');
+    }
+
+    if (!['http:', 'https:'].includes(url.protocol) || tautanDraf.length > 255) {
+      throw new AppError(400, 'INVALID_DRAFT_LINK', 'tautan_draf harus berupa URL HTTP/HTTPS maksimal 255 karakter.');
+    }
+  }
+
+  return { catatan_revisi: catatanRevisi, tautan_draf: tautanDraf };
+}
+
+function validateReviewInput(body) {
+  requireObject(body);
+
+  if (!['ACC', 'REVISI'].includes(body.status_acc)) {
+    throw new AppError(400, 'INVALID_REVIEW_STATUS', 'status_acc harus ACC atau REVISI.');
+  }
+
+  let catatanDosen = null;
+  if (body.catatan_dosen !== undefined && body.catatan_dosen !== null) {
+    if (typeof body.catatan_dosen !== 'string') {
+      throw new AppError(400, 'INVALID_REVIEW_NOTE', 'catatan_dosen harus berupa teks.');
+    }
+    catatanDosen = body.catatan_dosen.trim();
+    if (catatanDosen.length > 10000) {
+      throw new AppError(400, 'INVALID_REVIEW_NOTE', 'catatan_dosen maksimal 10000 karakter.');
+    }
+  }
+
+  if (body.status_acc === 'REVISI' && !catatanDosen) {
+    throw new AppError(400, 'INVALID_REVIEW_NOTE', 'catatan_dosen wajib diisi untuk status REVISI.');
+  }
+
+  return { status_acc: body.status_acc, catatan_dosen: catatanDosen };
+}
+
+function validateSlotStatus(value) {
+  if (typeof value !== 'string' || !slotStatuses.has(value)) {
+    throw new AppError(400, 'INVALID_SLOT_STATUS', 'Filter status_slot tidak valid.');
+  }
+  return value;
+}
+
 function parseId(value, label = 'ID') {
   const id = Number(value);
   if (!Number.isSafeInteger(id) || id < 1) {
@@ -163,6 +274,10 @@ module.exports = {
   validateCreateUser,
   validateUpdateUser,
   validateDate,
+  validateDateTime,
+  validateLogbookInput,
+  validateReviewInput,
+  validateSlotStatus,
   parseId,
   parseStatus,
   parsePagination,

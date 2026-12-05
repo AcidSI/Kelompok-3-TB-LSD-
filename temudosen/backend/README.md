@@ -1,53 +1,54 @@
-# TemuDosen Backend
+# Backend TemuDosen
 
-REST API built with Node.js, Express, MySQL, and `mysql2/promise`.
+REST API ini dibangun menggunakan Node.js, Express, MySQL, dan `mysql2/promise`.
 
-## Requirements
+## Persyaratan
 
-- Node.js 20 or newer
-- MySQL 8.0.16 or newer (the project schema also documents MariaDB 10.5+)
+- Node.js versi 20 atau lebih baru
+- MySQL versi 8.0.16 atau lebih baru (skema proyek juga mendukung MariaDB 10.5+)
 
-## Local setup
+## Penyiapan lokal
 
-1. Copy `.env.example` to `.env` and set the database credentials.
-2. Replace `JWT_SECRET` with a random value of at least 32 characters. Generate one with:
+1. Salin `.env.example` menjadi `.env`, lalu isi kredensial database.
+2. Ganti `JWT_SECRET` dengan nilai acak minimal 32 karakter. Buat nilai acak dengan perintah:
 
    ```sh
    node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
    ```
 
-3. Create the database tables and seed development accounts:
+3. Buat tabel database:
 
    ```sh
    mysql -h 127.0.0.1 -P 3306 -u root -p < db/schema.sql
    ```
 
-   Run that command from `cmd.exe` or a MySQL terminal. The schema creates the
-   `temudosen` database if it does not exist and never drops existing data.
-   Do not run seed data in production.
+   Jalankan perintah tersebut dari `cmd.exe` atau terminal yang dapat menjalankan
+   perintah `mysql`. Skema akan membuat database `temudosen` jika belum ada dan
+   tidak menghapus data yang sudah tersimpan. Jangan gunakan data seed demo di
+   lingkungan produksi.
 
-4. Install packages and start the API:
+4. Pasang dependensi dan jalankan API:
 
    ```sh
    npm install
    npm run dev
    ```
 
-5. To seed local development accounts, set `NODE_ENV=development` and
-   `SEED_DEMO_PASSWORD` in `.env`, then run:
+5. Untuk membuat akun demo lokal, atur `NODE_ENV=development` dan
+   `SEED_DEMO_PASSWORD` di `.env`, lalu jalankan:
 
    ```sh
    npm run db:seed
    ```
 
-   The seed script refuses to run outside development and does not overwrite
-   passwords for accounts that already exist.
+   Seed hanya dapat dijalankan di lingkungan development. Seed tidak mengubah
+   password akun yang sudah ada.
 
-## Development accounts
+## Akun demo
 
-The seed creates:
+Seed membuat akun berikut:
 
-- `admin@temudosen.test`
+- `admin@temudosen.test` (ADMIN)
 - `budi@temudosen.test` (DOSEN)
 - `siti@temudosen.test` (DOSEN)
 - `prodi@temudosen.test` (PRODI)
@@ -55,75 +56,113 @@ The seed creates:
 - `dina@temudosen.test` (MAHASISWA)
 - `rafi@temudosen.test` (MAHASISWA)
 
-The development password is the value of `SEED_DEMO_PASSWORD`. It is not
-stored in the repository. Sample accounts and data must not be used in
-production.
+Password akun demo menggunakan nilai `SEED_DEMO_PASSWORD`. Nilai ini tidak
+disimpan di repositori. Akun dan data contoh hanya untuk pengujian lokal,
+bukan untuk produksi.
 
-On a fresh database, the seed also assigns Andi and Dina to Budi and Rafi to
-Siti. It does not create slots or logbooks yet; Stage 2 seed data is still
-pending.
+Pada database baru, seed memasangkan Andi dan Dina dengan Budi, serta Rafi
+dengan Siti. Seed juga membuat delapan logbook berstatus ACC untuk Andi dan
+Rafi (masing-masing 8/8), serta dua logbook ACC dan satu REVISI untuk Dina
+(2/8). Data progres contoh hanya dibuat jika mahasiswa tersebut belum memiliki
+riwayat booking. Seed tidak menimpa slot, logbook, atau password yang sudah
+ada.
 
 ## API
 
-All responses use JSON. Errors have the shape `{ "pesan": "...", "kode": "..." }`.
-Protected requests use `Authorization: Bearer <token>`.
+Semua respons menggunakan JSON. Format respons error adalah
+`{ "pesan": "...", "kode": "..." }`. Endpoint yang dilindungi memerlukan header
+`Authorization: Bearer <token>`.
 
-| Method | Path | Role | Purpose |
+Rincian body request, bentuk respons, dan error tiap endpoint tersedia di
+[Kontrak API](./docs/API.md).
+
+| Metode | Endpoint | Role | Keterangan |
 | --- | --- | --- | --- |
-| POST | `/auth/login` | Public | Verify credentials and return an access token |
-| POST | `/auth/logout` | Public | End the client-side token session |
-| GET | `/auth/me` | Any authenticated user | Return the current account |
-| GET | `/admin/users` | ADMIN | List accounts; supports `role`, `status_aktif`, `limit`, and `offset` |
-| POST | `/admin/users` | ADMIN | Create a DOSEN, MAHASISWA, or PRODI account |
-| PUT | `/admin/users/:id` | ADMIN | Update name, email, and role-specific identity |
-| PATCH | `/admin/users/:id/status` | ADMIN | Activate or deactivate an account |
-| GET | `/admin/plotting` | ADMIN | List active supervisor assignments |
-| POST | `/admin/plotting` | ADMIN | Assign a supervisor for the first time |
-| POST | `/admin/plotting/:mhsId/pindah` | ADMIN | Move a student to another supervisor |
-| GET | `/admin/plotting/riwayat` | ADMIN | List inactive assignments |
-| GET | `/dosen/slot?status=TERSEDIA` | DOSEN | List own slots; status filter is optional |
-| POST | `/dosen/slot` | DOSEN | Create a future slot using `waktu_mulai` in local `YYYY-MM-DD HH:mm[:ss]` format |
-| PATCH | `/dosen/slot/:id/batal` | DOSEN | Cancel an available or booked slot at least 2 hours before start |
-| PATCH | `/dosen/slot/:id/tidak-hadir` | DOSEN | Mark own booked slot absent after start if it has no logbook and the student is still assigned to this active supervisor |
-| GET | `/dosen/logbook?status_acc=MENUNGGU_ACC` | DOSEN | List logbooks for own slots; `bisa_acc` is false when the student has moved |
-| PATCH | `/dosen/logbook/:id/review` | DOSEN | Review a pending logbook as `ACC` or `REVISI`; ACC completes its slot |
-| GET | `/mahasiswa/slot` | MAHASISWA | List future available slots from the active supervisor |
-| POST | `/mahasiswa/slot/:id/booking` | MAHASISWA | Atomically book an available slot |
-| GET | `/mahasiswa/notifikasi` | MAHASISWA | List cancelled booked slots |
-| POST | `/mahasiswa/logbook` | MAHASISWA | Create a logbook for an owned booked slot after its start |
-| PUT | `/mahasiswa/logbook/:id` | MAHASISWA | Resubmit a logbook that has `REVISI` status |
-| GET | `/health` | Public | Check API and database connectivity |
+| POST | `/auth/login` | Publik | Memeriksa kredensial dan mengembalikan token akses |
+| POST | `/auth/logout` | Publik | Mengakhiri sesi token di sisi klien |
+| GET | `/auth/me` | Semua pengguna terautentikasi | Mengembalikan data akun yang sedang digunakan |
+| GET | `/admin/users` | ADMIN | Melihat daftar akun; mendukung filter `role`, `status_aktif`, `limit`, dan `offset` |
+| POST | `/admin/users` | ADMIN | Membuat akun DOSEN, MAHASISWA, atau PRODI |
+| PUT | `/admin/users/:id` | ADMIN | Mengubah nama, email, dan identitas sesuai role |
+| PATCH | `/admin/users/:id/status` | ADMIN | Mengaktifkan atau menonaktifkan akun |
+| GET | `/admin/plotting` | ADMIN | Melihat plotting pembimbing yang aktif |
+| POST | `/admin/plotting` | ADMIN | Menetapkan dosen pembimbing untuk pertama kali |
+| POST | `/admin/plotting/:mhsId/pindah` | ADMIN | Memindahkan mahasiswa ke dosen pembimbing lain |
+| GET | `/admin/plotting/riwayat` | ADMIN | Melihat riwayat plotting yang sudah tidak aktif |
+| GET | `/dosen/slot?status=TERSEDIA` | DOSEN | Melihat slot milik dosen; filter status bersifat opsional |
+| POST | `/dosen/slot` | DOSEN | Membuat slot konsultasi mendatang dengan `waktu_mulai` berformat lokal `YYYY-MM-DD HH:mm[:ss]` |
+| PATCH | `/dosen/slot/:id/batal` | DOSEN | Membatalkan slot tersedia atau dipesan minimal 2 jam sebelum waktu mulai |
+| PATCH | `/dosen/slot/:id/tidak-hadir` | DOSEN | Menandai mahasiswa tidak hadir setelah waktu mulai, jika belum ada logbook dan dosen masih menjadi pembimbing aktif |
+| GET | `/dosen/logbook?status_acc=MENUNGGU_ACC` | DOSEN | Melihat logbook dari slot milik dosen; `bisa_acc` bernilai false jika mahasiswa sudah pindah pembimbing |
+| PATCH | `/dosen/logbook/:id/review` | DOSEN | Meninjau logbook dengan keputusan `ACC` atau `REVISI`; ACC menyelesaikan slot |
+| GET | `/mahasiswa/slot` | MAHASISWA | Melihat slot mendatang yang tersedia dari pembimbing aktif |
+| GET | `/mahasiswa/progres` | MAHASISWA | Melihat jumlah logbook ACC dan status validasi Prodi |
+| POST | `/mahasiswa/slot/:id/booking` | MAHASISWA | Memesan slot secara atomik |
+| GET | `/mahasiswa/notifikasi` | MAHASISWA | Melihat slot yang dibatalkan dosen |
+| POST | `/mahasiswa/logbook` | MAHASISWA | Membuat logbook untuk slot miliknya setelah sesi dimulai |
+| PUT | `/mahasiswa/logbook/:id` | MAHASISWA | Mengirim ulang logbook berstatus `REVISI` |
+| GET | `/prodi/rekap?dosen_id=2&status_validasi_prodi=BELUM_LAYAK` | PRODI | Melihat progres mahasiswa; kedua filter bersifat opsional |
+| GET | `/prodi/mahasiswa/:id` | PRODI | Melihat progres mahasiswa dan riwayat logbook |
+| PUT | `/prodi/validasi/:mhsId` | PRODI | Mengatur `status_layak`; `LAYAK_SIDANG` memerlukan minimal 8 logbook ACC |
+| GET | `/health` | Publik | Memeriksa koneksi API dan database |
 
-Roles cannot be changed through the user update endpoint. Passwords are
-provided when an account is created and stored only as bcrypt hashes.
+Role akun tidak dapat diubah melalui endpoint pembaruan pengguna. Password
+akun diberikan saat akun dibuat dan hanya disimpan dalam bentuk hash bcrypt.
 
-The server automatically marks booked slots without a logbook as `TIDAK_HADIR`
-when they are more than 24 hours past their start time; this check runs at
-startup and every 5 minutes. A supervisor may mark a slot absent manually
-after its start time if it has no logbook and the supervisor remains the
-student's active supervisor. The API does not provide an endpoint to reverse
-an absent status.
+Server otomatis menandai slot yang sudah dipesan tetapi belum memiliki logbook
+sebagai `TIDAK_HADIR` jika sudah lewat lebih dari 24 jam sejak waktu mulai.
+Pemeriksaan dijalankan saat server mulai dan setiap 5 menit. Dosen juga dapat
+menandai mahasiswa tidak hadir secara manual setelah waktu sesi dimulai, jika
+belum ada logbook dan dosen masih menjadi pembimbing aktif mahasiswa. API tidak
+menyediakan endpoint untuk membatalkan status tidak hadir.
 
-## Tests
+Validasi Prodi menerima `catatan_prodi` sebagai isian opsional:
+
+```json
+{
+  "status_layak": "LAYAK_SIDANG",
+  "catatan_prodi": "Persyaratan sidang telah terpenuhi."
+}
+```
+
+Permintaan `LAYAK_SIDANG` ditolak dengan HTTP 409 jika jumlah logbook berstatus
+`ACC` kurang dari delapan. Status `BELUM_LAYAK` tetap dapat disimpan, berapa
+pun jumlah logbook ACC mahasiswa.
+
+## Pengujian
+
+Jalankan tes unit/validasi dengan:
 
 ```sh
 npm test
 ```
 
-The test suite includes input-validation checks. API flows require a local
-MySQL database initialized with `db/schema.sql`.
+Tes API memerlukan MySQL lokal yang sudah diinisialisasi dengan `db/schema.sql`
+serta akun development. Untuk menyiapkan akun dan menjalankan tes alur lengkap:
 
-To verify that concurrent booking requests cannot reserve one slot more than
-once, first create a future slot, then obtain a student token and set these
-PowerShell variables in the backend directory:
+```powershell
+$env:NODE_ENV = 'development'
+npm run db:seed
+npm run test:api
+```
+
+`test:api` menjalankan alur autentikasi, Admin, plotting, slot dan race booking,
+logbook, pembatalan, tidak hadir, Prodi, serta pemeriksaan role. Tes membuat
+akun mahasiswa sementara dan menghapus data tes setelah selesai. Skrip Prodi
+juga mengembalikan status validasi akun demo ke kondisi sebelumnya.
+
+Untuk menguji agar beberapa permintaan booking bersamaan tidak memesan satu
+slot lebih dari sekali, buat slot mendatang terlebih dahulu, lalu dapatkan
+token mahasiswa. Atur variabel berikut di PowerShell dari folder backend:
 
 ```powershell
 $env:API_URL = 'http://localhost:3000'
-$env:STUDENT_TOKEN = '<student access token>'
-$env:SLOT_ID = '<available slot id>'
+$env:STUDENT_TOKEN = '<token akses mahasiswa>'
+$env:SLOT_ID = '<id slot yang tersedia>'
 $env:REQUEST_COUNT = '12'
 node tests/booking-race.js
 ```
 
-The test consumes the available slot. It should report exactly one successful
-booking and eleven `409` conflicts.
+Tes ini akan menggunakan slot tersebut. Hasil yang diharapkan adalah tepat
+satu booking berhasil dan sebelas permintaan lainnya menerima konflik HTTP
+`409`.

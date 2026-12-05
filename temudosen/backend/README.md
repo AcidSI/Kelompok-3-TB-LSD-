@@ -44,6 +44,13 @@ REST API ini dibangun menggunakan Node.js, Express, MySQL, dan `mysql2/promise`.
    Seed hanya dapat dijalankan di lingkungan development. Seed tidak mengubah
    password akun yang sudah ada.
 
+   Password seed harus memiliki minimal 8 byte. Jika nilainya mengandung `#`
+   atau spasi, bungkus seluruh nilai dengan tanda kutip ganda di `.env`,
+   misalnya `SEED_DEMO_PASSWORD="contoh#password"`.
+
+`BCRYPT_ROUNDS` memakai default `12` dan hanya menerima bilangan bulat `10`
+sampai `15`.
+
 ## Akun demo
 
 Seed membuat akun berikut:
@@ -89,13 +96,16 @@ Rincian body request, bentuk respons, dan error tiap endpoint tersedia di
 | POST | `/admin/plotting` | ADMIN | Menetapkan dosen pembimbing untuk pertama kali |
 | POST | `/admin/plotting/:mhsId/pindah` | ADMIN | Memindahkan mahasiswa ke dosen pembimbing lain |
 | GET | `/admin/plotting/riwayat` | ADMIN | Melihat riwayat plotting yang sudah tidak aktif |
+| GET | `/admin/plotting/belum-diplot` | ADMIN | Melihat mahasiswa aktif yang belum memiliki plotting aktif |
 | GET | `/dosen/slot?status=TERSEDIA` | DOSEN | Melihat slot milik dosen; filter status bersifat opsional |
 | POST | `/dosen/slot` | DOSEN | Membuat slot konsultasi mendatang dengan `waktu_mulai` berformat lokal `YYYY-MM-DD HH:mm[:ss]` |
 | PATCH | `/dosen/slot/:id/batal` | DOSEN | Membatalkan slot tersedia atau dipesan minimal 2 jam sebelum waktu mulai |
 | PATCH | `/dosen/slot/:id/tidak-hadir` | DOSEN | Menandai mahasiswa tidak hadir setelah waktu mulai, jika belum ada logbook dan dosen masih menjadi pembimbing aktif |
-| GET | `/dosen/logbook?status_acc=MENUNGGU_ACC` | DOSEN | Melihat logbook dari slot milik dosen; `bisa_acc` bernilai false jika mahasiswa sudah pindah pembimbing |
+| GET | `/dosen/logbook?status_acc=MENUNGGU_ACC` | DOSEN | Melihat logbook dari slot milik dosen; `bisa_review` hanya true untuk logbook yang menunggu dari pembimbing aktif |
 | PATCH | `/dosen/logbook/:id/review` | DOSEN | Meninjau logbook dengan keputusan `ACC` atau `REVISI`; ACC menyelesaikan slot |
 | GET | `/mahasiswa/slot` | MAHASISWA | Melihat slot mendatang yang tersedia dari pembimbing aktif |
+| GET | `/mahasiswa/sesi` | MAHASISWA | Melihat sesi yang sudah dipesan atau telah berlangsung |
+| GET | `/mahasiswa/logbook` | MAHASISWA | Melihat riwayat logbook milik sendiri |
 | GET | `/mahasiswa/progres` | MAHASISWA | Melihat jumlah logbook ACC dan status validasi Prodi |
 | POST | `/mahasiswa/slot/:id/booking` | MAHASISWA | Memesan slot secara atomik |
 | GET | `/mahasiswa/notifikasi` | MAHASISWA | Melihat slot yang dibatalkan dosen |

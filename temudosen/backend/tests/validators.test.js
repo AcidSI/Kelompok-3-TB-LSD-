@@ -8,6 +8,8 @@ const {
   validateDateTime,
   validateLogbookInput,
   validateReviewInput,
+  validateProdiRecapFilters,
+  validateProdiValidationInput,
   validateSlotStatus,
   parseId,
   parseStatus,
@@ -89,4 +91,41 @@ test('validates review decisions and slot status filters', () => {
   );
   assert.equal(validateSlotStatus('TERSEDIA'), 'TERSEDIA');
   assertAppError(() => validateSlotStatus('UNKNOWN'), 'INVALID_SLOT_STATUS');
+});
+
+test('validates Prodi recap filters', () => {
+  assert.deepEqual(
+    validateProdiRecapFilters({ dosen_id: '12', status_validasi_prodi: 'BELUM_LAYAK' }),
+    { dosen_id: 12, status_validasi_prodi: 'BELUM_LAYAK' },
+  );
+  assertAppError(
+    () => validateProdiRecapFilters({ dosen_id: '0' }),
+    'INVALID_ID',
+  );
+  assertAppError(
+    () => validateProdiRecapFilters({ status_validasi_prodi: 'UNKNOWN' }),
+    'INVALID_VALIDATION_STATUS',
+  );
+});
+
+test('validates Prodi eligibility decisions and notes', () => {
+  assert.deepEqual(
+    validateProdiValidationInput({
+      status_layak: 'LAYAK_SIDANG',
+      catatan_prodi: ' Siap sidang ',
+    }),
+    { status_layak: 'LAYAK_SIDANG', catatan_prodi: 'Siap sidang' },
+  );
+  assert.deepEqual(
+    validateProdiValidationInput({ status_layak: 'BELUM_LAYAK' }),
+    { status_layak: 'BELUM_LAYAK', catatan_prodi: null },
+  );
+  assertAppError(
+    () => validateProdiValidationInput({ status_layak: 'UNKNOWN' }),
+    'INVALID_VALIDATION_STATUS',
+  );
+  assertAppError(
+    () => validateProdiValidationInput({ status_layak: 'BELUM_LAYAK', catatan_prodi: 1 }),
+    'INVALID_VALIDATION_NOTE',
+  );
 });

@@ -5,6 +5,10 @@ const {
   normalizeEmail,
   validateIdentity,
   validateDate,
+  validateDateTime,
+  validateLogbookInput,
+  validateReviewInput,
+  validateSlotStatus,
   parseId,
   parseStatus,
 } = require('../src/lib/validators');
@@ -40,4 +44,49 @@ test('parses only supported account status values', () => {
   assert.equal(parseStatus(false), 0);
   assert.equal(parseStatus('1'), 1);
   assertAppError(() => parseStatus('active'), 'INVALID_STATUS');
+});
+
+test('validates local SQL and datetime-local values for slots', () => {
+  assert.equal(validateDateTime('2026-12-06 09:30'), '2026-12-06 09:30:00');
+  assert.equal(validateDateTime('2026-12-06T09:30:15'), '2026-12-06 09:30:15');
+  assertAppError(() => validateDateTime('2026-02-30 09:30'), 'INVALID_DATETIME');
+  assertAppError(() => validateDateTime('2026-12-06T09:30:00Z'), 'INVALID_DATETIME');
+});
+
+test('validates logbook notes and optional HTTP draft links', () => {
+  assert.deepEqual(
+    validateLogbookInput({
+      catatan_revisi: '  Diskusi Bab 1  ',
+      tautan_draf: 'https://example.test/draft',
+    }),
+    {
+      catatan_revisi: 'Diskusi Bab 1',
+      tautan_draf: 'https://example.test/draft',
+    },
+  );
+  assert.deepEqual(
+    validateLogbookInput({ catatan_revisi: 'Diskusi', tautan_draf: '' }),
+    { catatan_revisi: 'Diskusi', tautan_draf: null },
+  );
+  assertAppError(
+    () => validateLogbookInput({ catatan_revisi: '   ' }),
+    'INVALID_LOGBOOK',
+  );
+  assertAppError(
+    () => validateLogbookInput({ catatan_revisi: 'Diskusi', tautan_draf: 'javascript:alert(1)' }),
+    'INVALID_DRAFT_LINK',
+  );
+});
+
+test('validates review decisions and slot status filters', () => {
+  assert.deepEqual(
+    validateReviewInput({ status_acc: 'REVISI', catatan_dosen: 'Mohon lengkapi metode.' }),
+    { status_acc: 'REVISI', catatan_dosen: 'Mohon lengkapi metode.' },
+  );
+  assertAppError(
+    () => validateReviewInput({ status_acc: 'REVISI' }),
+    'INVALID_REVIEW_NOTE',
+  );
+  assert.equal(validateSlotStatus('TERSEDIA'), 'TERSEDIA');
+  assertAppError(() => validateSlotStatus('UNKNOWN'), 'INVALID_SLOT_STATUS');
 });

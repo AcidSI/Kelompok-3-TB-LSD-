@@ -83,6 +83,42 @@ Semua respons menggunakan JSON. Format respons error adalah
 Rincian body request, bentuk respons, dan error tiap endpoint tersedia di
 [Kontrak API](./docs/API.md).
 
+### Pengujian dengan Postman
+
+Koleksi siap impor tersedia di
+[TemuDosen.postman_collection.json](./postman/TemuDosen.postman_collection.json).
+Di Postman, pilih **Import** lalu pilih file tersebut. Buka **Variables** pada
+koleksi dan isi `demoPassword` dengan password yang digunakan saat menjalankan
+seed. Jika API tidak berjalan di `http://localhost:3000`, ubah `baseUrl`.
+Request `Buat akun mahasiswa` juga memerlukan `testStudentEmail` dan
+`testStudentNim` yang belum pernah dipakai; NIM harus 10 digit.
+
+Jalankan request login untuk setiap role terlebih dahulu. Token dan ID akun
+mahasiswa/dosen akan disimpan otomatis sebagai variabel koleksi. Request lain
+yang memakai ID hasil data membutuhkan ID terkait; ambil dari respons atau
+jalankan request daftar yang relevan. Hindari **Run collection** untuk seluruh
+request sekaligus: beberapa aksi memerlukan urutan, data prasyarat, atau waktu
+sesi tertentu.
+
+Urutan dasar:
+
+1. Pastikan MySQL, skema, seed development, dan API sudah berjalan. Petunjuk
+   tersedia di bagian Penyiapan lokal.
+2. Jalankan `Cek kesehatan API dan database`.
+3. Login Admin, Dosen, Mahasiswa, dan Prodi.
+4. Jalankan request GET untuk melihat data dan mengisi variabel ID.
+   `mahasiswaId` mengacu pada mahasiswa yang login (akun demo Andi);
+   `testStudentId` dipakai untuk pengujian plotting dan akun mahasiswa baru.
+5. Untuk booking, mahasiswa harus memiliki plotting aktif dan slot tersedia
+   dari dosen pembimbingnya. Ambil `availableSlotId` dari request slot, lalu
+   kirim booking.
+6. Logbook hanya bisa dibuat setelah sesi dimulai. ACC/Revisi memerlukan
+   logbook berstatus `MENUNGGU_ACC`; kirim ulang hanya menerima status `REVISI`.
+7. Validasi `LAYAK_SIDANG` membutuhkan minimal delapan logbook ACC.
+
+Request yang mengubah atau membatalkan data dapat memengaruhi data lokal.
+Gunakan database development, bukan database produksi.
+
 | Metode | Endpoint | Role | Keterangan |
 | --- | --- | --- | --- |
 | POST | `/auth/login` | Publik | Memeriksa kredensial dan mengembalikan token akses |

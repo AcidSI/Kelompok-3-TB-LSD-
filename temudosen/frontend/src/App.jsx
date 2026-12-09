@@ -22,18 +22,49 @@ const ROLE_HOME = {
 };
 
 function RequireRole({ role, children }) {
-  const { currentUser } = useApp();
-  if (!currentUser) return <Navigate to="/login" replace />;
-  if (currentUser.role !== role) {
-    return <Navigate to={ROLE_HOME[currentUser.role] || '/login'} replace />;
+  const { currentUser, isAuthLoading } = useApp();
+
+  // Tunggu sampai validasi token selesai.
+  if (isAuthLoading) {
+    return <div>Memeriksa sesi login...</div>;
   }
+
+  // Jika belum login, arahkan ke halaman login.
+  if (!currentUser) {
+    return <Navigate to="/login" replace />;
+  }
+
+  // Jika role tidak sesuai, arahkan ke dashboard role pengguna.
+  if (currentUser.role !== role) {
+    return (
+      <Navigate
+        to={ROLE_HOME[currentUser.role] || '/login'}
+        replace
+      />
+    );
+  }
+
   return children;
 }
 
 function RootRedirect() {
-  const { currentUser } = useApp();
-  if (!currentUser) return <Navigate to="/login" replace />;
-  return <Navigate to={ROLE_HOME[currentUser.role] || '/login'} replace />;
+  const { currentUser, isAuthLoading } = useApp();
+
+  // Tunggu validasi token selesai.
+  if (isAuthLoading) {
+    return <div>Memeriksa sesi login...</div>;
+  }
+
+  if (!currentUser) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return (
+    <Navigate
+      to={ROLE_HOME[currentUser.role] || '/login'}
+      replace
+    />
+  );
 }
 
 export default function App() {

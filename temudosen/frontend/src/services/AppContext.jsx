@@ -1,3 +1,4 @@
+import api from './api';
 import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import {
   EXTRA_ACC_COUNTS,
@@ -29,40 +30,63 @@ export function AppProvider({ children }) {
 
   const clearToast = useCallback(() => setToast(null), []);
 
-  // Auth (mocked)
-  const login = useCallback(
-    (email, password) => {
-      const normalized = (email || '').trim().toLowerCase();
-      if (!normalized || !password) {
-        return { ok: false, code: 'INVALID_CREDENTIALS', message: 'Email atau password salah. Silakan periksa kembali.' };
-      }
-      const found = users.find((u) => u.email.toLowerCase() === normalized);
-      if (!found) {
-        return { ok: false, code: 'INVALID_CREDENTIALS', message: 'Email atau password salah. Silakan periksa kembali.' };
-      }
-      if (Number(found.status_aktif) !== 1) {
-        return { ok: false, code: 'INACTIVE_ACCOUNT', message: 'Akun dinonaktifkan, hubungi Admin.' };
-      }
-      setCurrentUser(found);
-      return { ok: true, user: found };
-    },
-    [users],
-  );
+  
+  // Auth (Backend API)
+  const login = useCallback(async (email, password) => {
+    const normalized = (email || '').trim().toLowerCase();
+
+    if (!normalized || !password) {
+      return {
+        ok: false,
+        code: 'INVALID_CREDENTIALS',
+        message: 'Email atau password wajib diisi.',
+      };
+    }
+
+    try {
+      const response = await api.post('/auth/login', {
+        email: normalized,
+        password,
+      });
+
+      const { token, user } = response.data.data;
+
+      localStorage.setItem('temudosen_token', token);
+      setCurrentUser(user);
+
+      return { ok: true, user };
+    } catch (error) {
+      const errorData = error.response?.data;
+      const backendError = errorData?.error || errorData;
+
+      return {
+        ok: false,
+        code: backendError?.code || 'LOGIN_FAILED',
+        message:
+          backendError?.message ||
+          'Tidak dapat masuk. Periksa koneksi server dan kredensial Anda.',
+      };
+    }
+  }, []);
 
   const loginAsDemoRole = useCallback(
-    (role) => {
-      const target = users.find((u) => u.role === role && Number(u.status_aktif) === 1);
-      if (target) {
-        setCurrentUser(target);
-        return target;
-      }
-      return null;
-    },
-    [users],
+  (role) => {
+    const target = users.find((u) => u.role === role && Number(u.status_aktif) === 1);
+
+    if (target) {
+      localStorage.removeItem('temudosen_token');
+      setCurrentUser(target);
+      return target;
+    }
+
+    return null;
+  },
+  [users],
   );
 
   const logout = useCallback(() => {
-    setCurrentUser(null);
+  localStorage.removeItem('temudosen_token');
+  setCurrentUser(null);
   }, []);
 
   // Helpers

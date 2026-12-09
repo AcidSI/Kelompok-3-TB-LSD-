@@ -24,17 +24,35 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [errorState, setErrorState] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
 
-  function handleSubmit(e) {
-    e.preventDefault();
-    const res = login(email, password);
+  
+async function handleSubmit(e) {
+  e.preventDefault();
+
+  if (isLoading) return;
+
+  setIsLoading(true);
+  setErrorState(null);
+
+  try {
+    const res = await login(email, password);
+
     if (!res.ok) {
       setErrorState(res);
       return;
     }
-    setErrorState(null);
+
     navigate(ROLE_HOME[res.user.role] || '/');
+  } catch {
+    setErrorState({
+      code: 'LOGIN_FAILED',
+      message: 'Terjadi kesalahan saat menghubungi server.',
+    });
+  } finally {
+    setIsLoading(false);
   }
+}
 
   function handleQuickDemo(role) {
     const user = loginAsDemoRole(role);
@@ -126,10 +144,16 @@ export default function LoginPage() {
 
             <button
               type="submit"
-              className="w-full h-10 mt-1 rounded-lg bg-primary-container hover:bg-primary text-on-primary text-label-md font-semibold flex items-center justify-center gap-2 transition-colors shadow-sm"
+              disabled={isLoading}
+              className="w-full h-10 mt-1 rounded-lg bg-primary-container hover:bg-primary disabled:opacity-60 disabled:cursor-not-allowed text-on-primary text-label-md font-semibold flex items-center justify-center gap-2 transition-colors shadow-sm"
             >
-              <span>Masuk ke Sistem</span>
-              <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+              <span>
+                {isLoading ? 'Memeriksa akun...' : 'Masuk ke Sistem'}
+              </span>
+
+              <span className="material-symbols-outlined text-[16px]">
+                {isLoading ? 'hourglass_empty' : 'arrow_forward'}
+              </span>
             </button>
           </form>
 
@@ -155,6 +179,13 @@ export default function LoginPage() {
                 <span className="text-label-sm uppercase tracking-wider">Status Akun</span>
                 <p className="text-body-sm leading-tight mt-0.5">{errorState.message}</p>
               </div>
+            </div>
+          )}
+
+          {errorState &&
+          !['INVALID_CREDENTIALS', 'INACTIVE_ACCOUNT'].includes(errorState.code) && (
+            <div className="p-3 rounded-lg bg-error-container text-on-error-container">
+              <p className="text-body-sm">{errorState.message}</p>
             </div>
           )}
 

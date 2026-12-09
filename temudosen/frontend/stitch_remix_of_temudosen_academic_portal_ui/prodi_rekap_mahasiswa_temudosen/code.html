@@ -1,0 +1,592 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-secondary-fixed-variant":"#005049","secondary-fixed":"#89f5e7","on-primary-container":"#eeefff","on-secondary":"#ffffff","on-surface-variant":"#434655","on-tertiary-fixed":"#0f0069","primary-fixed-dim":"#b4c5ff","inverse-surface":"#283044","error-container":"#ffdad6","on-tertiary-fixed-variant":"#3323cc","background":"#faf8ff","surface-container-highest":"#dae2fd","surface-container-high":"#e2e7ff","surface-container-low":"#f2f3ff","on-tertiary":"#ffffff","on-primary-fixed-variant":"#003ea8","primary-container":"#2563eb","on-primary-fixed":"#00174b","outline-variant":"#c3c6d7","on-secondary-container":"#006f66","secondary-container":"#86f2e4","on-error":"#ffffff","primary":"#004ac6","surface-container":"#eaedff","tertiary-fixed-dim":"#c3c0ff","surface-dim":"#d2d9f4","secondary-fixed-dim":"#6bd8cb","surface-container-lowest":"#ffffff","on-surface":"#131b2e","on-background":"#131b2e","on-secondary-fixed":"#00201d","on-tertiary-container":"#f2eeff","on-error-container":"#93000a","outline":"#737686","inverse-primary":"#b4c5ff","error":"#ba1a1a","surface-bright":"#faf8ff","surface-variant":"#dae2fd","inverse-on-surface":"#eef0ff","secondary":"#006a61","surface":"#faf8ff","tertiary-fixed":"#e2dfff","on-primary":"#ffffff","tertiary":"#4338d9","tertiary-container":"#5d55f3","surface-tint":"#0053db","primary-fixed":"#dbe1ff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin":"2rem","space-xs":"0.25rem","margin-mobile":"1rem","gutter":"1.5rem","space-md":"1rem","space-xl":"2rem","gutter-mobile":"1rem","space-sm":"0.5rem","space-lg":"1.5rem"},"fontFamily":{"body-md":["Inter"],"title-md":["Inter"],"label-md":["Inter"],"code-mono":["JetBrains Mono"],"body-sm":["Inter"],"headline-lg":["Inter"],"headline-lg-mobile":["Inter"],"display":["Inter"],"headline-md":["Inter"],"headline-sm":["Inter"],"body-lg":["Inter"],"label-sm":["Inter"]},"fontSize":{"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"title-md":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"600"}],"label-md":["13px",{"lineHeight":"18px","letterSpacing":"0.005em","fontWeight":"500"}],"code-mono":["12px",{"lineHeight":"16px","fontWeight":"400"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"headline-lg":["30px",{"lineHeight":"38px","letterSpacing":"-0.02em","fontWeight":"600"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"display":["36px",{"lineHeight":"44px","letterSpacing":"-0.025em","fontWeight":"700"}],"headline-md":["22px",{"lineHeight":"28px","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-sm":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.025em","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-[240px] bg-surface-container-lowest border-r border-[#E2E8F0] z-50 flex flex-col justify-between"><div class="w-full flex flex-col"><div class="w-full py-2 px-space-md text-center shadow-none bg-primary-container"><span class="font-label-sm text-label-sm text-white tracking-wider font-bold block uppercase">KOORDINATOR PRODI</span></div><div class="px-space-md py-space-lg flex items-center gap-space-sm border-b border-[#E2E8F0]"><div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-white text-[20px]">school</span></div><div class="flex flex-col"><span class="font-title-md text-title-md text-on-surface leading-tight">TemuDosen</span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Portal Akademik</span></div></div><div class="px-space-md pt-space-lg"><span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block mb-space-sm font-semibold">Navigasi Prodi</span><nav class="space-y-space-xs" data-active-classes="bg-surface-container text-primary font-semibold"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Dashboard</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg transition-colors bg-surface-container text-primary font-semibold" data-path="rekap-mahasiswa" href="#"><span class="material-symbols-outlined text-[20px]">groups</span><span>Rekap Mahasiswa</span></a></nav></div></div><div class="p-space-md border-t border-[#E2E8F0]"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-error font-label-md text-label-md hover:bg-error-container hover:text-on-error-container transition-colors w-full" data-path="login" href="#"><span class="material-symbols-outlined text-[20px]">logout</span><span>Keluar</span></a></div></aside><div class="pl-[240px]"><header class="fixed top-0 left-[240px] right-0 h-16 bg-surface-container-lowest border-b border-[#E2E8F0] z-40 px-space-xl flex items-center justify-between"><div class="flex items-center gap-space-sm"><span class="font-label-md text-label-md text-on-surface-variant">Sistem Informasi Akademik</span><span class="material-symbols-outlined text-[16px] text-outline-variant">chevron_right</span><span class="font-label-md text-label-md font-semibold text-on-surface">Portal Koordinator</span></div><div class="flex items-center gap-space-lg"><div class="flex flex-col text-right"><span class="font-label-md text-label-md font-semibold text-on-surface">Dr. Siti Rahmawati, M.Cs</span><span class="font-code-mono text-code-mono text-on-surface-variant">NIP. 198203152008122001</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="w-full pt-16 bg-surface min-h-[1024px] px-space-xl py-space-lg max-w-[1440px] mx-auto" data-stitch-vh="min-h-[1024px]===min-h-screen"><div class="w-full"><div class="flex flex-col w-full space-y-space-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div class="flex flex-col space-y-space-xs">
+<div class="flex items-center gap-space-sm text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<span>Monitoring Skripsi</span>
+<span>•</span>
+<span>Semester Ganjil 2026/2027</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Rekap Kelayakan Sidang Mahasiswa</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+        Pemantauan pemenuhan batas ambang minimum 8 logbook bimbingan berstatus ACC serta verifikasi berkas kelayakan pendaftaran sidang skripsi mahasiswa.
+      </p>
+</div>
+
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-space-md">
+<div class="bg-surface-container-lowest p-space-md rounded-xl border border-[#E2E8F0] flex items-center justify-between shadow-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-medium">Total Mahasiswa</span>
+<span class="font-headline-md text-headline-md text-on-surface mt-1" id="stat-total">120</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">groups</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl border border-[#E2E8F0] flex items-center justify-between shadow-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-medium">Siap Divalidasi</span>
+<span class="font-headline-md text-headline-md mt-1 text-primary-container" id="stat-validasi">3</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[22px]">assignment_turned_in</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl border border-[#E2E8F0] flex items-center justify-between shadow-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-medium">Layak Sidang</span>
+<span class="font-headline-md text-headline-md text-secondary mt-1" id="stat-layak">2</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">verified</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl border border-[#E2E8F0] flex items-center justify-between shadow-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-medium">Belum Memenuhi</span>
+<span class="font-headline-md text-headline-md text-outline mt-1" id="stat-belum">115</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[22px]">pending</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-[#E2E8F0] p-space-md shadow-sm">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-md">
+<div class="md:col-span-6 relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full pl-10 pr-space-md h-10 rounded-lg bg-surface border border-[#E2E8F0] text-body-md font-body-md text-on-surface placeholder:text-outline-variant focus:outline-none focus:border-primary transition-colors" id="search-input" placeholder="Cari nama atau NIM mahasiswa..." type="text">
+</div>
+<div class="md:col-span-3">
+<div class="relative">
+<select class="w-full appearance-none h-10 px-space-md pr-9 rounded-lg bg-surface border border-[#E2E8F0] text-label-md font-label-md text-on-surface focus:outline-none focus:border-primary cursor-pointer transition-colors" id="filter-dosen">
+<option value="ALL">Semua Dosen</option>
+<option value="Dr. Budi Santoso, M.Kom">Dr. Budi Santoso, M.Kom</option>
+<option value="Dr. Hendra Wicaksono, M.T.">Dr. Hendra Wicaksono, M.T.</option>
+<option value="Dr. Ratna Juwita, M.T.">Dr. Ratna Juwita, M.T.</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-outline text-[18px]">expand_more</span>
+</div>
+</div>
+<div class="md:col-span-3">
+<div class="relative">
+<select class="w-full appearance-none h-10 px-space-md pr-9 rounded-lg bg-surface border border-[#E2E8F0] text-label-md font-label-md text-on-surface focus:outline-none focus:border-primary cursor-pointer transition-colors" id="filter-status">
+<option value="ALL">Semua Status</option>
+<option value="VALIDASI">Siap Divalidasi</option>
+<option value="LAYAK">Layak Sidang</option>
+<option value="BELUM">Belum Memenuhi</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-outline text-[18px]">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-[#E2E8F0] shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse" id="students-table">
+<thead>
+<tr class="bg-surface-container-low border-b border-[#E2E8F0] text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3 px-space-lg font-semibold w-[26%]">Mahasiswa &amp; NIM</th>
+<th class="py-3 px-space-lg font-semibold w-[24%]">Dosen Pembimbing</th>
+<th class="py-3 px-space-lg font-semibold w-[22%]">Logbook ACC</th>
+<th class="py-3 px-space-lg font-semibold w-[16%]">Status Kelayakan</th>
+<th class="py-3 px-space-lg font-semibold w-[12%] text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#F1F5F9] font-body-md text-body-md text-on-surface" id="table-rows-container">
+<tr class="hover:bg-surface-container-low/40 transition-colors student-row" data-dosen="Dr. Ratna Juwita, M.T." data-name="Dewi Lestari" data-nim="2104011901" data-status="LAYAK">
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center font-label-md text-label-md font-semibold text-primary">
+                  DL
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Dewi Lestari</span>
+<span class="font-code-mono text-code-mono text-outline">NIM 2104011901</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px] text-outline">person_outline</span>
+<span>Dr. Ratna Juwita, M.T.</span>
+</div>
+</td>
+<td class="py-3.5 px-space-lg">
+<div class="flex flex-col space-y-1.5 max-w-[190px]">
+<div class="flex justify-between items-center text-label-sm font-label-sm">
+<span class="font-code-mono font-semibold text-secondary">10 ACC</span>
+
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 100%"></div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-lg">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#E6F4EA] text-[#137333] border border-[#CEEAD6] font-label-sm text-label-sm font-semibold uppercase">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                Layak Sidang
+              </span>
+</td>
+<td class="py-3.5 px-space-lg text-right">
+<button class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-surface-container-lowest hover:bg-surface-container-low text-on-surface-variant font-label-md text-label-md font-medium transition-colors" type="button">
+                Lihat Detail
+              </button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors student-row" data-dosen="Dr. Hendra Wicaksono, M.T." data-name="Bagas Prakoso" data-nim="2104011909" data-status="LAYAK">
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center font-label-md text-label-md font-semibold text-primary">
+                  BP
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Bagas Prakoso</span>
+<span class="font-code-mono text-code-mono text-outline">NIM 2104011909</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px] text-outline">person_outline</span>
+<span>Dr. Hendra Wicaksono, M.T.</span>
+</div>
+</td>
+<td class="py-3.5 px-space-lg">
+<div class="flex flex-col space-y-1.5 max-w-[190px]">
+<div class="flex justify-between items-center text-label-sm font-label-sm">
+<span class="font-code-mono font-semibold text-secondary">8 ACC</span>
+
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 100%"></div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-lg">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#E6F4EA] text-[#137333] border border-[#CEEAD6] font-label-sm text-label-sm font-semibold uppercase">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                Layak Sidang
+              </span>
+</td>
+<td class="py-3.5 px-space-lg text-right">
+<button class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-surface-container-lowest hover:bg-surface-container-low text-on-surface-variant font-label-md text-label-md font-medium transition-colors" type="button">
+                Lihat Detail
+              </button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors student-row" data-dosen="Dr. Ratna Juwita, M.T." data-name="Anisa Nurul Aini" data-nim="2104011922" data-status="VALIDASI">
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center font-label-md text-label-md font-semibold text-primary">AN</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Anisa Nurul Aini</span>
+<span class="font-code-mono text-code-mono text-outline">NIM 2104011922</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px] text-outline">person_outline</span>
+<span>Dr. Ratna Juwita, M.T.</span>
+</div>
+</td>
+<td class="py-3.5 px-space-lg">
+<div class="flex flex-col space-y-1.5 max-w-[190px]">
+<div class="flex justify-between items-center text-label-sm font-label-sm">
+<span class="font-code-mono font-semibold text-secondary">9 ACC</span>
+
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 100%"></div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-lg">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#FEF3C7] text-[#B45309] border border-[#FDE68A] font-label-sm text-label-sm font-semibold uppercase">
+<span class="material-symbols-outlined text-[14px]">hourglass_empty</span>
+                Siap Divalidasi
+              </span>
+</td>
+<td class="py-3.5 px-space-lg text-right">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary-container hover:bg-primary text-white font-label-md text-label-md font-medium transition-colors shadow-sm" onclick="openValidateModal(&#39;Anisa Nurul Aini&#39;, &#39;2104011922&#39;, &#39;Dr. Ratna Juwita, M.T.&#39;, &#39;9 ACC&#39;)" type="button"><span class="material-symbols-outlined text-[16px]">how_to_reg</span><span>Validasi</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors student-row" data-dosen="Dr. Budi Santoso, M.Kom" data-name="Nadia Pramesti" data-nim="2104011918" data-status="VALIDASI">
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center font-label-md text-label-md font-semibold text-primary">NP</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Nadia Pramesti</span>
+<span class="font-code-mono text-code-mono text-outline">NIM 2104011918</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px] text-outline">person_outline</span>
+<span>Dr. Budi Santoso, M.Kom</span>
+</div>
+</td>
+<td class="py-3.5 px-space-lg">
+<div class="flex flex-col space-y-1.5 max-w-[190px]">
+<div class="flex justify-between items-center text-label-sm font-label-sm">
+<span class="font-code-mono font-semibold text-secondary">8 ACC</span>
+
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 100%"></div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-lg">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#FEF3C7] text-[#B45309] border border-[#FDE68A] font-label-sm text-label-sm font-semibold uppercase">
+<span class="material-symbols-outlined text-[14px]">hourglass_empty</span>
+                Siap Divalidasi
+              </span>
+</td>
+<td class="py-3.5 px-space-lg text-right">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary-container hover:bg-primary text-white font-label-md text-label-md font-medium transition-colors shadow-sm" onclick="openValidateModal(&#39;Nadia Pramesti&#39;, &#39;2104011918&#39;, &#39;Dr. Budi Santoso, M.Kom&#39;, &#39;8 ACC&#39;)" type="button"><span class="material-symbols-outlined text-[16px]">how_to_reg</span><span>Validasi</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors student-row" data-dosen="Dr. Hendra Wicaksono, M.T." data-name="Fatimah Az-Zahra" data-nim="2104011930" data-status="VALIDASI">
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center font-label-md text-label-md font-semibold text-primary">FA</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Fatimah Az-Zahra</span>
+<span class="font-code-mono text-code-mono text-outline">NIM 2104011930</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px] text-outline">person_outline</span>
+<span>Dr. Hendra Wicaksono, M.T.</span>
+</div>
+</td>
+<td class="py-3.5 px-space-lg">
+<div class="flex flex-col space-y-1.5 max-w-[190px]">
+<div class="flex justify-between items-center text-label-sm font-label-sm">
+<span class="font-code-mono font-semibold text-secondary">8 ACC</span>
+
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 100%"></div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-lg">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#FEF3C7] text-[#B45309] border border-[#FDE68A] font-label-sm text-label-sm font-semibold uppercase">
+<span class="material-symbols-outlined text-[14px]">hourglass_empty</span>
+                Siap Divalidasi
+              </span>
+</td>
+<td class="py-3.5 px-space-lg text-right">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary-container hover:bg-primary text-white font-label-md text-label-md font-medium transition-colors shadow-sm" onclick="openValidateModal(&#39;Fatimah Az-Zahra&#39;, &#39;2104011930&#39;, &#39;Dr. Hendra Wicaksono, M.T.&#39;, &#39;8 ACC&#39;)" type="button"><span class="material-symbols-outlined text-[16px]">how_to_reg</span><span>Validasi</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors student-row" data-dosen="Dr. Budi Santoso, M.Kom" data-name="Ahmad Fauzi" data-nim="2104011912" data-status="BELUM">
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center font-label-md text-label-md font-semibold text-outline">
+                  AF
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Ahmad Fauzi</span>
+<span class="font-code-mono text-code-mono text-outline">NIM 2104011912</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px] text-outline">person_outline</span>
+<span>Dr. Budi Santoso, M.Kom</span>
+</div>
+</td>
+<td class="py-3.5 px-space-lg">
+<div class="flex flex-col space-y-1.5 max-w-[190px]">
+<div class="flex justify-between items-center text-label-sm font-label-sm">
+<span class="font-code-mono font-medium text-outline">5 ACC</span>
+<span class="text-outline font-medium">62% Target</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-outline rounded-full" style="width: 62.5%"></div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-lg">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#F1F5F9] text-[#64748B] border border-[#CBD5E1] font-label-sm text-label-sm font-semibold uppercase"><span class="material-symbols-outlined text-[14px]">cancel</span> Belum Memenuhi</span>
+</td>
+<td class="py-3.5 px-space-lg text-right">
+<button class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-surface-container-lowest hover:bg-surface-container-low text-on-surface-variant font-label-md text-label-md font-medium transition-colors" type="button">
+                Lihat Detail
+              </button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors student-row" data-dosen="Dr. Budi Santoso, M.Kom" data-name="Siti Aisyah" data-nim="2104011927" data-status="BELUM">
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center font-label-md text-label-md font-semibold text-outline">
+                  SA
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Siti Aisyah</span>
+<span class="font-code-mono text-code-mono text-outline">NIM 2104011927</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px] text-outline">person_outline</span>
+<span>Dr. Budi Santoso, M.Kom</span>
+</div>
+</td>
+<td class="py-3.5 px-space-lg">
+<div class="flex flex-col space-y-1.5 max-w-[190px]">
+<div class="flex justify-between items-center text-label-sm font-label-sm">
+<span class="font-code-mono font-medium text-outline">4 ACC</span>
+<span class="text-outline font-medium">50% Target</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-outline rounded-full" style="width: 50%"></div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-lg">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#F1F5F9] text-[#64748B] border border-[#CBD5E1] font-label-sm text-label-sm font-semibold uppercase"><span class="material-symbols-outlined text-[14px]">cancel</span> Belum Memenuhi</span>
+</td>
+<td class="py-3.5 px-space-lg text-right">
+<button class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-surface-container-lowest hover:bg-surface-container-low text-on-surface-variant font-label-md text-label-md font-medium transition-colors" type="button">
+                Lihat Detail
+              </button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors student-row" data-dosen="Dr. Budi Santoso, M.Kom" data-name="Rizky Maulana" data-nim="2104011905" data-status="BELUM">
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center font-label-md text-label-md font-semibold text-outline">
+                  RM
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Rizky Maulana</span>
+<span class="font-code-mono text-code-mono text-outline">NIM 2104011905</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px] text-outline">person_outline</span>
+<span>Dr. Budi Santoso, M.Kom</span>
+</div>
+</td>
+<td class="py-3.5 px-space-lg">
+<div class="flex flex-col space-y-1.5 max-w-[190px]">
+<div class="flex justify-between items-center text-label-sm font-label-sm">
+<span class="font-code-mono font-medium text-outline">3 ACC</span>
+<span class="text-outline font-medium">37% Target</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-outline rounded-full" style="width: 37.5%"></div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-lg">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#F1F5F9] text-[#64748B] border border-[#CBD5E1] font-label-sm text-label-sm font-semibold uppercase"><span class="material-symbols-outlined text-[14px]">cancel</span> Belum Memenuhi</span>
+</td>
+<td class="py-3.5 px-space-lg text-right">
+<button class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-surface-container-lowest hover:bg-surface-container-low text-on-surface-variant font-label-md text-label-md font-medium transition-colors" type="button">
+                Lihat Detail
+              </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="hidden py-12 px-space-xl flex-col items-center justify-center text-center" id="empty-state">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-outline mb-space-sm">
+<span class="material-symbols-outlined text-[28px]">search_off</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface">Data Mahasiswa Tidak Ditemukan</span>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 max-w-sm">
+        Tidak ada data yang cocok dengan kriteria kata kunci atau penyaringan yang dipilih.
+      </p>
+</div>
+<div class="px-space-lg py-3 bg-surface-container-low/50 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-space-sm text-outline font-label-sm text-label-sm">
+<div class="flex items-center gap-space-xs"><span>Menampilkan</span>
+<span class="font-semibold text-on-surface" id="visible-count">8</span>
+<span>dari 120 mahasiswa skripsi aktif</span></div>
+<div class="flex items-center gap-1 text-on-surface-variant font-code-mono text-code-mono">
+<span>Koor. Prodi: Dr. Siti Rahmawati, M.Cs</span>
+</div>
+</div>
+</div>
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm hidden" id="validation-modal">
+<div class="bg-surface-container-lowest border border-[#E2E8F0] rounded-xl shadow-xl w-full max-w-md mx-4 p-space-lg flex flex-col space-y-space-md">
+<div class="flex items-center justify-between pb-space-xs border-b border-[#E2E8F0]">
+<div class="flex items-center gap-space-sm">
+<div class="w-7 h-7 rounded-lg bg-primary-container text-white flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">verified</span></div>
+<span class="font-title-md text-title-md text-on-surface">Validasi Kelayakan Sidang</span>
+</div>
+<button class="text-outline hover:text-on-surface" onclick="closeValidateModal()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-lg space-y-2">
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="text-outline">Mahasiswa</span>
+<span class="font-semibold text-on-surface" id="modal-student-name">Anisa Nurul Aini</span>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="text-outline">NIM</span>
+<span class="font-code-mono text-on-surface" id="modal-student-nim">2104011922</span>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="text-outline">Dosen Pembimbing</span>
+<span class="font-medium text-on-surface" id="modal-student-dosen">Dr. Ratna Juwita, M.T.</span>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="text-outline">Logbook ACC</span>
+<span class="font-semibold text-secondary" id="modal-student-acc">9 ACC (Memenuhi)</span>
+</div>
+</div>
+<div class="space-y-space-xs">
+<label class="font-label-md text-label-md font-medium text-on-surface block">Catatan Koordinator (Opsional)</label>
+<textarea class="w-full p-2.5 rounded-lg bg-surface border border-[#E2E8F0] text-body-md font-body-md text-on-surface placeholder:text-outline-variant focus:outline-none focus:border-primary resize-none" placeholder="Tambahkan catatan persetujuan atau konfirmasi berkas..." rows="3"></textarea>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-xs">
+<button class="px-4 py-2 rounded-lg border border-[#E2E8F0] text-label-md font-label-md font-medium text-on-surface-variant hover:bg-surface-container-low transition-colors" onclick="closeValidateModal()" type="button">
+          Batal
+        </button>
+<button class="px-4 py-2 rounded-lg bg-primary-container hover:bg-primary text-white text-label-md font-label-md font-medium transition-colors" onclick="confirmValidateAction()" type="button">Setujui &amp; Telah disahkan</button>
+</div>
+</div>
+</div>
+<div class="fixed bottom-6 right-6 z-50 bg-[#131B2E] text-white px-space-md py-space-sm rounded-lg shadow-xl flex items-center gap-space-sm transition-all duration-300 opacity-0 translate-y-4 pointer-events-none" id="toast-notification">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span class="font-label-md text-label-md" id="toast-message">Status kelayakan berhasil divalidasi.</span>
+</div>
+<script>
+    let activeStudent = null;
+
+    function openValidateModal(name, nim, dosen, acc) {
+      activeStudent = { name, nim, dosen, acc };
+      document.getElementById('modal-student-name').textContent = name;
+      document.getElementById('modal-student-nim').textContent = nim;
+      document.getElementById('modal-student-dosen').textContent = dosen;
+      document.getElementById('modal-student-acc').textContent = acc + ' (Memenuhi)';
+      document.getElementById('validation-modal').classList.remove('hidden');
+    }
+
+    function closeValidateModal() {
+      document.getElementById('validation-modal').classList.add('hidden');
+    }
+
+    function confirmValidateAction() {
+      closeValidateModal();
+      showToast('Kelayakan ' + (activeStudent ? activeStudent.name : 'mahasiswa') + ' berhasil divalidasi.');
+      
+      if (activeStudent) {
+        const rows = document.querySelectorAll('.student-row');
+        rows.forEach(row => {
+          if (row.getAttribute('data-nim') === activeStudent.nim) {
+            row.setAttribute('data-status', 'LAYAK');
+            const badgeCol = row.children[3];
+            const actionCol = row.children[4];
+
+            badgeCol.innerHTML = `
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#E6F4EA] text-[#137333] border border-[#CEEAD6] font-label-sm text-label-sm font-semibold uppercase">
+                <span class="material-symbols-outlined text-[14px]">check_circle</span>
+                Layak Sidang
+              </span>
+            `;
+
+            actionCol.innerHTML = `
+              <button type="button" class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-surface-container-lowest hover:bg-surface-container-low text-on-surface-variant font-label-md text-label-md font-medium transition-colors">
+                Lihat Detail
+              </button>
+            `;
+          }
+        });
+        updateCounts();
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+      }, 3000);
+    }
+
+    function filterTable() {
+      const searchVal = document.getElementById('search-input').value.toLowerCase().trim();
+      const dosenVal = document.getElementById('filter-dosen').value;
+      const statusVal = document.getElementById('filter-status').value;
+      const rows = document.querySelectorAll('.student-row');
+      let visible = 0;
+
+      rows.forEach(row => {
+        const name = row.getAttribute('data-name').toLowerCase();
+        const nim = row.getAttribute('data-nim').toLowerCase();
+        const dosen = row.getAttribute('data-dosen');
+        const status = row.getAttribute('data-status');
+
+        const matchSearch = name.includes(searchVal) || nim.includes(searchVal);
+        const matchDosen = dosenVal === 'ALL' || dosen === dosenVal;
+        const matchStatus = statusVal === 'ALL' || status === statusVal;
+
+        if (matchSearch && matchDosen && matchStatus) {
+          row.style.display = '';
+          visible++;
+        } else {
+          row.style.display = 'none';
+        }
+      });
+
+      document.getElementById('visible-count').textContent = visible;
+      const emptyState = document.getElementById('empty-state');
+      if (visible === 0) {
+        emptyState.classList.remove('hidden');
+        emptyState.classList.add('flex');
+      } else {
+        emptyState.classList.add('hidden');
+        emptyState.classList.remove('flex');
+      }
+    }
+
+    function updateCounts() {
+      let layak = 0;
+      let validasi = 0;
+      let belum = 0;
+      const rows = document.querySelectorAll('.student-row');
+      rows.forEach(r => {
+        const s = r.getAttribute('data-status');
+        if (s === 'LAYAK') layak++;
+        if (s === 'VALIDASI') validasi++;
+        if (s === 'BELUM') belum++;
+      });
+      document.getElementById('stat-layak').textContent = layak;
+      document.getElementById('stat-validasi').textContent = validasi;
+      document.getElementById('stat-belum').textContent = belum;
+      document.getElementById('stat-total').textContent = rows.length;
+    }
+
+    document.getElementById('search-input').addEventListener('input', filterTable);
+    document.getElementById('filter-dosen').addEventListener('change', filterTable);
+    document.getElementById('filter-status').addEventListener('change', filterTable);
+  </script>
+</div></div></main></div>
+
+
+
+
+
+
+
+</body></html>

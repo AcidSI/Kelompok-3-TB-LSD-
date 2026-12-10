@@ -1,0 +1,5 @@
+FROM mysql:8.0
+
+COPY backend/db/schema.sql /docker-entrypoint-initdb.d/01-schema.sql
+
+CMD ["--innodb-buffer-pool-size=64M"]

@@ -1,4 +1,18 @@
+import { useLayoutEffect, useRef } from 'react';
+
 export default function Toast({ toast, onClose }) {
+  const toastRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const toastElement = toastRef.current;
+    if (!toast || !toastElement) return undefined;
+
+    toastElement.showPopover();
+    return () => {
+      if (toastElement.matches(':popover-open')) toastElement.hidePopover();
+    };
+  }, [toast]);
+
   if (!toast) return null;
 
   const styles =
@@ -16,29 +30,36 @@ export default function Toast({ toast, onClose }) {
       ? 'text-error'
       : toast.type === 'warning'
         ? 'text-amber-700'
-        : 'text-emerald-400';
+        : 'text-emerald-600';
 
   return (
     <div
-      role="status"
-      aria-live="polite"
-      className={`fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 max-w-md ${styles}`}
+      ref={toastRef}
+      popover="manual"
+      className="temudosen-toast"
     >
-      <span className={`material-symbols-outlined text-[20px] shrink-0 ${iconColor}`}>
-        {iconName}
-      </span>
-      <div className="flex flex-col min-w-0">
-        {toast.title && <span className="text-label-md font-semibold">{toast.title}</span>}
-        <span className="text-body-sm">{toast.message}</span>
-      </div>
-      <button
-        type="button"
-        onClick={onClose}
-        aria-label="Tutup notifikasi"
-        className="ml-2 p-1 rounded-lg opacity-75 hover:opacity-100 transition-opacity shrink-0"
+      <div
+        role={toast.type === 'error' ? 'alert' : 'status'}
+        aria-live={toast.type === 'error' ? 'assertive' : 'polite'}
+        aria-atomic="true"
+        className={`temudosen-toast__card border-l-4 px-5 py-4 rounded-xl shadow-2xl flex items-start gap-4 ${styles}`}
       >
-        <span className="material-symbols-outlined text-[16px]">close</span>
-      </button>
+        <span className={`material-symbols-outlined text-[24px] shrink-0 ${iconColor}`}>
+          {iconName}
+        </span>
+        <div className="flex flex-col gap-1 min-w-0 flex-1">
+          {toast.title && <span className="text-label-sm font-semibold opacity-75">{toast.title}</span>}
+          <span className="text-body-md font-medium">{toast.message}</span>
+        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Tutup notifikasi"
+          className="p-1 -mr-1 -mt-1 rounded-lg opacity-70 hover:opacity-100 hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current transition-opacity shrink-0"
+        >
+          <span className="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
     </div>
   );
 }

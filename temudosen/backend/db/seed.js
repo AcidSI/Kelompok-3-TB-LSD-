@@ -127,19 +127,30 @@ async function findDemoSlotTime(connection, dosenId, daysAgo) {
 }
 
 async function ensureDemoLogbookHistory(connection, mahasiswaId, dosenId, options) {
-  const [existingSlots] = await connection.execute(
-    `SELECT slot_id
-     FROM slot_bimbingan
-     WHERE mahasiswa_id = ?
-     LIMIT 1
+  const [existingRows] = await connection.execute(
+    `SELECT l.catatan_revisi
+     FROM logbook l
+     JOIN slot_bimbingan s ON s.slot_id = l.slot_id
+     WHERE s.mahasiswa_id = ? AND s.dosen_id = ?
+       AND l.catatan_revisi LIKE 'Catatan bimbingan demo ke-%'
      FOR UPDATE`,
-    [mahasiswaId],
+    [mahasiswaId, dosenId],
   );
-  if (existingSlots.length > 0) {
-    return 0;
-  }
+  const existingDemoIndexes = new Set(
+    existingRows
+      .map(({ catatan_revisi }) => {
+        const match = /^Catatan bimbingan demo ke-(\d+)\.$/.exec(catatan_revisi);
+        return match ? Number(match[1]) : null;
+      })
+      .filter((index) => Number.isInteger(index) && index >= 1 && index <= options.total),
+  );
+  let createdCount = 0;
 
   for (let index = 0; index < options.total; index += 1) {
+    if (existingDemoIndexes.has(index + 1)) {
+      continue;
+    }
+
     const waktuMulai = await findDemoSlotTime(
       connection,
       dosenId,
@@ -164,9 +175,10 @@ async function ensureDemoLogbookHistory(connection, mahasiswaId, dosenId, option
         waktuMulai,
       ],
     );
+    createdCount += 1;
   }
 
-  return options.total;
+  return createdCount;
 }
 
 async function seed() {
@@ -234,15 +246,19 @@ async function seed() {
   console.info(`Created ${demoLogbooks} demo logbooks where no student booking history existed.`);
 }
 
-seed()
-  .catch((error) => {
-    console.error('Unable to seed development accounts', {
-      name: error.name,
-      code: error.code,
-      message: error.message,
+if (require.main === module) {
+  seed()
+    .catch((error) => {
+      console.error('Unable to seed development accounts', {
+        name: error.name,
+        code: error.code,
+        message: error.message,
+      });
+      process.exitCode = 1;
+    })
+    .finally(async () => {
+      await pool.end();
     });
-    process.exitCode = 1;
-  })
-  .finally(async () => {
-    await pool.end();
-  });
+}
+
+module.exports = { ensureDemoLogbookHistory };

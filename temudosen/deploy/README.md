@@ -4,6 +4,8 @@ Konfigurasi ini menjalankan frontend, API Node.js, dan MySQL pada satu VM
 Ubuntu. Caddy melayani frontend, meneruskan permintaan API, dan mengurus HTTPS.
 Gunakan hanya data sintetis untuk deployment publik ini.
 
+Untuk deployment tiga service di Railway, ikuti [README-railway.md](./README-railway.md).
+
 ## 1. Siapkan layanan gratis
 
 1. Buat akun Oracle Cloud Free Tier dan VM Ubuntu ARM yang ditandai **Always

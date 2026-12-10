@@ -1,0 +1,14 @@
+:{$PORT} {
+  encode zstd gzip
+
+  @api path /health /auth/* /admin/* /dosen/* /mahasiswa/* /prodi/*
+  handle @api {
+    reverse_proxy {$API_URL}
+  }
+
+  handle {
+    root * /srv
+    try_files {path} /index.html
+    file_server
+  }
+}

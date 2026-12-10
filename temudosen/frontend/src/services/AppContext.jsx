@@ -116,7 +116,7 @@ export function AppProvider({ children }) {
       return true;
     } catch (error) {
       const detail = getApiError(error);
-      showToast(detail.message, 'error', detail.code);
+      showToast(detail.message, 'error');
       return false;
     }
   }, [showToast]);
@@ -268,7 +268,7 @@ export function AppProvider({ children }) {
       } catch (error) {
         if (!cancelled) {
           const detail = getApiError(error);
-          showToast(detail.message, 'error', detail.code);
+          showToast(detail.message, 'error');
         }
       } finally {
         if (!cancelled) setIsDataLoading(false);
@@ -306,7 +306,7 @@ export function AppProvider({ children }) {
       return true;
     } catch (error) {
       const detail = getApiError(error);
-      showToast(detail.message, 'error', detail.code);
+      showToast(detail.message, 'error');
       return false;
     }
   }, [reloadData, showToast]);

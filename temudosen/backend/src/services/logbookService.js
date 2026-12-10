@@ -27,7 +27,9 @@ async function create(mahasiswaIdInput, slotIdInput, body) {
   try {
     logbookId = await withTransaction(async (connection) => {
       const [rows] = await connection.execute(
-        `SELECT slot_id, mahasiswa_id, status_slot, (NOW() >= waktu_mulai) AS session_started
+        `SELECT slot_id, mahasiswa_id, status_slot,
+                (NOW() >= waktu_mulai) AS session_started,
+                (NOW() <= DATE_ADD(waktu_mulai, INTERVAL 24 HOUR)) AS within_submission_window
          FROM slot_bimbingan
          WHERE slot_id = ?
          FOR UPDATE`,
@@ -45,6 +47,9 @@ async function create(mahasiswaIdInput, slotIdInput, body) {
       }
       if (Number(slot.session_started) !== 1) {
         throw new AppError(400, 'SESSION_NOT_STARTED', 'Logbook hanya dapat diisi setelah waktu sesi dimulai.');
+      }
+      if (Number(slot.within_submission_window) !== 1) {
+        throw new AppError(409, 'LOGBOOK_DEADLINE_PASSED', 'Batas pengisian logbook 24 jam setelah sesi telah berakhir.');
       }
 
       const [result] = await connection.execute(

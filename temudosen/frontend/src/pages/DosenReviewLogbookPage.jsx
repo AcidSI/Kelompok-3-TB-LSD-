@@ -54,11 +54,11 @@ export default function DosenReviewLogbookPage() {
 
   const activeItem = useMemo(() => {
     if (selectedId) {
-      const found = myLogbooks.find((l) => l.logbook_id === selectedId);
+      const found = filtered.find((l) => l.logbook_id === selectedId);
       if (found) return found;
     }
-    return filtered[0] || myLogbooks[0] || null;
-  }, [selectedId, filtered, myLogbooks]);
+    return filtered[0] || null;
+  }, [selectedId, filtered]);
 
   const activeBimbinganCount = useMemo(
     () => new Set(slots.map((slot) => slot.mahasiswa_id).filter(Boolean)).size,

@@ -9,23 +9,39 @@ REST API ini dibangun menggunakan Node.js, Express, MySQL, dan `mysql2/promise`.
 
 ## Penyiapan lokal
 
-1. Salin `.env.example` menjadi `.env`, lalu isi kredensial database.
+1. Salin `.env.example` menjadi `.env`, lalu isi kredensial database. File
+   `.env` tidak dibuat otomatis oleh aplikasi atau perintah seed dan memang
+   tidak disimpan di repositori; buat file ini sebelum menjalankan API atau
+   seed.
 2. Ganti `JWT_SECRET` dengan nilai acak minimal 32 karakter. Buat nilai acak dengan perintah:
 
    ```sh
    node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
    ```
 
-3. Buat tabel database:
+3. Buat tabel database. Di Windows dengan Laragon, jalankan dari folder
+   `backend` di PowerShell. PowerShell tidak mendukung operator input
+   redirection `<`; perintah berikut meneruskan redirection ke `cmd.exe` dan
+   mencari `mysql.exe` pada instalasi Laragon:
+
+   ```powershell
+   $mysqlExe = Get-ChildItem 'C:\laragon\bin\mysql' -Filter mysql.exe -Recurse -File |
+     Select-Object -First 1 -ExpandProperty FullName
+   if (-not $mysqlExe) { throw 'mysql.exe tidak ditemukan di C:\laragon\bin\mysql' }
+   cmd.exe /d /c "`"$mysqlExe`" -h 127.0.0.1 -P 3306 -u root -p < db\schema.sql"
+   ```
+
+   Saat diminta, masukkan password MySQL untuk `root` (jika kosong, tekan
+   Enter). Jika Laragon dipasang di lokasi lain, sesuaikan direktori pencarian.
+   Di macOS/Linux atau jika `mysql` sudah ada di `PATH`, gunakan:
 
    ```sh
    mysql -h 127.0.0.1 -P 3306 -u root -p < db/schema.sql
    ```
 
-   Jalankan perintah tersebut dari `cmd.exe` atau terminal yang dapat menjalankan
-   perintah `mysql`. Skema akan membuat database `temudosen` jika belum ada dan
-   tidak menghapus data yang sudah tersimpan. Jangan gunakan data seed demo di
-   lingkungan produksi.
+   Skema akan membuat database `temudosen` jika belum ada dan tidak menghapus
+   data yang sudah tersimpan. Jangan gunakan data seed demo di lingkungan
+   produksi.
 
 4. Pasang dependensi dan jalankan API:
 
@@ -44,9 +60,14 @@ REST API ini dibangun menggunakan Node.js, Express, MySQL, dan `mysql2/promise`.
    Seed hanya dapat dijalankan di lingkungan development. Seed tidak mengubah
    password akun yang sudah ada.
 
-   Password seed harus memiliki minimal 8 byte. Jika nilainya mengandung `#`
-   atau spasi, bungkus seluruh nilai dengan tanda kutip ganda di `.env`,
-   misalnya `SEED_DEMO_PASSWORD="contoh#password"`.
+   Password seed harus memiliki minimal 8 byte. Bungkus seluruh nilai
+   `SEED_DEMO_PASSWORD` dengan tanda kutip ganda jika mengandung `#` atau
+   spasi. Tanpa kutip, `#` dapat diperlakukan sebagai awal komentar dalam file
+   `.env`, sehingga password yang dibaca bisa terpotong. Contoh:
+
+   ```dotenv
+   SEED_DEMO_PASSWORD="contoh#password"
+   ```
 
 `BCRYPT_ROUNDS` memakai default `12` dan hanya menerima bilangan bulat `10`
 sampai `15`.

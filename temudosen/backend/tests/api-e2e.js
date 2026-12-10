@@ -233,6 +233,21 @@ async function main() {
       bookedSessions.body.data.find((item) => item.slot_id === primarySlot.slot_id).status_slot,
       'DIPESAN',
     );
+    assert.equal(
+      bookedSessions.body.data.find((item) => item.slot_id === primarySlot.slot_id).mahasiswa_id,
+      studentId,
+      'Booked sessions include the student ID required by the frontend history filter',
+    );
+
+    const lateSlot = await createSlot(budi.token, 540);
+    await bookSlot(student.token, lateSlot.slot_id);
+    await setSlotStartInPast(lateSlot.slot_id, 24 * 60 + 1);
+    const lateLogbook = await request('/mahasiswa/logbook', 'POST', {
+      slot_id: lateSlot.slot_id,
+      catatan_revisi: 'Logbook terlambat untuk pengujian.',
+    }, student.token);
+    assert.equal(lateLogbook.status, 409, 'Logbook submission is rejected after the 24-hour deadline');
+    assert.equal(lateLogbook.body.kode, 'LOGBOOK_DEADLINE_PASSED');
 
     const beforeStart = await request('/mahasiswa/logbook', 'POST', {
       slot_id: primarySlot.slot_id,

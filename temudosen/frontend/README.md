@@ -1,16 +1,20 @@
-# React + Vite
+# TemuDosen Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend React/Vite ini memakai API TemuDosen. Jalankan backend terlebih dahulu
+sesuai petunjuk di `../backend/README.md`, kemudian dari folder `frontend`:
 
-Currently, two official plugins are available:
+```sh
+npm ci
+npm run dev
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Secara default frontend mengakses `http://localhost:3000`. Untuk alamat backend
+lain, buat file `.env` dengan variabel:
 
-## React Compiler
+```text
+VITE_API_URL=http://localhost:3000
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Kontrak endpoint dan format request/response berada di
+[`../backend/docs/API.md`](../backend/docs/API.md). Semua fitur memerlukan akun
+backend yang valid; login preview lokal tanpa token tidak tersedia.

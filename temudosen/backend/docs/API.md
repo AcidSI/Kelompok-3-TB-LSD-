@@ -370,7 +370,7 @@ item berisi `logbook_id`, `slot_id`, `mahasiswa_id`, `dosen_id`, `nama_dosen`,
 ```
 
 `POST /mahasiswa/logbook` membuat logbook untuk slot milik mahasiswa yang
-sudah dimulai.
+sudah dimulai dan masih dalam 24 jam setelah waktu mulai sesi.
 
 Request:
 
@@ -395,7 +395,8 @@ data logbook yang sama.
 Error umum logbook: `400 SESSION_NOT_STARTED`, `INVALID_LOGBOOK`, atau
 `INVALID_DRAFT_LINK`; `403 SLOT_NOT_OWNED` atau `LOGBOOK_NOT_OWNED`; `404
 SLOT_NOT_FOUND` atau `LOGBOOK_NOT_FOUND`; `409 LOGBOOK_ALREADY_EXISTS` atau
-`LOGBOOK_NOT_REVISION`.
+`LOGBOOK_NOT_REVISION`; `LOGBOOK_DEADLINE_PASSED` jika batas 24 jam pengisian
+telah lewat.
 
 ## Prodi
 

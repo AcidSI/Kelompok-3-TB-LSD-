@@ -276,9 +276,9 @@ export default function DosenReviewLogbookPage() {
           </div>
 
           {/* Right Column: Detail & Review Form */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 lg:sticky lg:top-20 lg:self-start">
             {activeItem ? (
-              <div className="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/25 p-6 flex flex-col gap-5 sticky top-20">
+              <div className="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/25 p-6 flex flex-col gap-5 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
                 {!activeItem.bisaAcc && activeItem.status_acc === 'MENUNGGU_ACC' && (
                   <div className="p-4 rounded-xl bg-error-container/50 border border-error/30 flex items-start gap-3">
                     <span className="material-symbols-outlined text-error text-[20px] shrink-0 mt-0.5">

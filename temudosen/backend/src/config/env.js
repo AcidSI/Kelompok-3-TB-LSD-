@@ -5,6 +5,7 @@ dotenv.config();
 const port = Number(process.env.PORT || 3000);
 const dbPort = Number(process.env.DB_PORT || 3306);
 const dbConnectionLimit = Number(process.env.DB_CONNECTION_LIMIT || 10);
+const dbSsl = process.env.DB_SSL === 'true' || process.env.DB_SSL === '1';
 const bcryptRounds = Number(process.env.BCRYPT_ROUNDS || 12);
 const jwtSecret = process.env.JWT_SECRET;
 
@@ -38,6 +39,7 @@ module.exports = Object.freeze({
     password: process.env.DB_PASSWORD || '',
     database: process.env.DB_NAME || 'temudosen',
     connectionLimit: dbConnectionLimit,
+    ...(dbSsl ? { ssl: { rejectUnauthorized: false } } : {}),
   }),
   jwt: Object.freeze({
     secret: jwtSecret,

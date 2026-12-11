@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import AppLayout from '../components/AppLayout';
 import Modal from '../components/Modal';
+import Pagination, { DEFAULT_PAGE_SIZE } from '../components/Pagination';
 import { LogbookStatusBadge, SlotStatusBadge } from '../components/StatusBadge';
 import { useApp } from '../services/AppContext';
 import {
@@ -28,6 +29,7 @@ export default function MahasiswaLogbookPage() {
   const [revisiModal, setRevisiModal] = useState(null);
   const [revisiText, setRevisiText] = useState('');
   const [revisiLink, setRevisiLink] = useState('');
+  const [historyPage, setHistoryPage] = useState(1);
 
   const activePlot = getActivePlottingForStudent(currentUser?.user_id);
   const advisor = activePlot ? getUserById(activePlot.dosen_id) : null;
@@ -45,6 +47,17 @@ export default function MahasiswaLogbookPage() {
       }))
       .sort((a, b) => parseDateTime(b.slot.waktu_mulai) - parseDateTime(a.slot.waktu_mulai));
   }, [slots, logbooks, currentUser]);
+
+  const totalHistoryPages = Math.max(1, Math.ceil(myHistoryRows.length / DEFAULT_PAGE_SIZE));
+  const safeHistoryPage = Math.min(historyPage, totalHistoryPages);
+  const paginatedHistoryRows = useMemo(
+    () =>
+      myHistoryRows.slice(
+        (safeHistoryPage - 1) * DEFAULT_PAGE_SIZE,
+        safeHistoryPage * DEFAULT_PAGE_SIZE,
+      ),
+    [myHistoryRows, safeHistoryPage],
+  );
 
   const openSession = useMemo(() => {
     return (
@@ -338,7 +351,7 @@ export default function MahasiswaLogbookPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-surface-container text-body-md text-on-surface">
-                  {myHistoryRows.map((row) => {
+                  {paginatedHistoryRows.map((row) => {
                     const { slot, logbook } = row;
                     const dt = parseDateTime(slot.waktu_mulai);
                     const isFuture = dt > new Date();
@@ -414,7 +427,14 @@ export default function MahasiswaLogbookPage() {
               </table>
             </div>
 
-            <div className="p-4 bg-surface-container-low/60 flex flex-wrap items-center justify-between gap-2 text-body-sm text-outline">
+            <Pagination
+              totalItems={myHistoryRows.length}
+              currentPage={safeHistoryPage}
+              onPageChange={setHistoryPage}
+              itemLabel="pertemuan bimbingan"
+            />
+
+            <div className="p-4 bg-surface-container-low/60 border-t border-outline-variant/20 flex flex-wrap items-center justify-between gap-2 text-body-sm text-outline">
               <div className="flex items-center gap-2">
                 <span className="material-symbols-outlined text-[16px] text-primary">rule</span>
                 <span>

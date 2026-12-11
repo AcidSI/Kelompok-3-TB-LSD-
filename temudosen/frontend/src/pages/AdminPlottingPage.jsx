@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import AppLayout from '../components/AppLayout';
 import Modal from '../components/Modal';
+import Pagination, { DEFAULT_PAGE_SIZE } from '../components/Pagination';
 import { useApp } from '../services/AppContext';
 import { formatDateInput, formatDateShort, getInitials } from '../services/formatters';
 
@@ -10,6 +11,8 @@ export default function AdminPlottingPage() {
   const [today] = useState(() => new Date());
   const [activeTab, setActiveTab] = useState('active');
   const [search, setSearch] = useState('');
+  const [activePage, setActivePage] = useState(1);
+  const [historyPage, setHistoryPage] = useState(1);
 
   const [modalStudent, setModalStudent] = useState(null);
   const [isReassign, setIsReassign] = useState(false);
@@ -74,6 +77,28 @@ export default function AdminPlottingPage() {
         return mhs.nama.toLowerCase().includes(q) || mhs.no_identitas.toLowerCase().includes(q);
       });
   }, [plottings, getUserById, activePlottingByMhs, search]);
+
+  const totalActivePages = Math.max(1, Math.ceil(studentRows.length / DEFAULT_PAGE_SIZE));
+  const safeActivePage = Math.min(activePage, totalActivePages);
+  const paginatedStudentRows = useMemo(
+    () =>
+      studentRows.slice(
+        (safeActivePage - 1) * DEFAULT_PAGE_SIZE,
+        safeActivePage * DEFAULT_PAGE_SIZE,
+      ),
+    [studentRows, safeActivePage],
+  );
+
+  const totalHistoryPages = Math.max(1, Math.ceil(historyRows.length / DEFAULT_PAGE_SIZE));
+  const safeHistoryPage = Math.min(historyPage, totalHistoryPages);
+  const paginatedHistoryRows = useMemo(
+    () =>
+      historyRows.slice(
+        (safeHistoryPage - 1) * DEFAULT_PAGE_SIZE,
+        safeHistoryPage * DEFAULT_PAGE_SIZE,
+      ),
+    [historyRows, safeHistoryPage],
+  );
 
   const plottedCount = activePlottingByMhs.size;
   const unassignedCount = Math.max(0, activeMahasiswa.length - plottedCount);
@@ -278,7 +303,11 @@ export default function AdminPlottingPage() {
               <input
                 type="text"
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setActivePage(1);
+                  setHistoryPage(1);
+                }}
                 placeholder="Cari nama atau NIM..."
                 className="w-full h-9 pl-9 pr-3 text-body-sm rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/20"
               />
@@ -298,7 +327,7 @@ export default function AdminPlottingPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-surface-container text-body-md text-on-surface">
-                  {studentRows.map(({ mhs, plot, dosen }) => (
+                  {paginatedStudentRows.map(({ mhs, plot, dosen }) => (
                     <tr key={mhs.user_id} className="hover:bg-surface-container-low/50 transition-colors">
                       <td className="py-3.5 px-6">
                         <div className="flex items-center gap-3">
@@ -356,6 +385,12 @@ export default function AdminPlottingPage() {
                   ))}
                 </tbody>
               </table>
+              <Pagination
+                totalItems={studentRows.length}
+                currentPage={safeActivePage}
+                onPageChange={setActivePage}
+                itemLabel="mahasiswa aktif"
+              />
             </div>
           ) : (
             <div className="w-full overflow-x-auto">
@@ -369,7 +404,7 @@ export default function AdminPlottingPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-surface-container text-body-md text-on-surface">
-                  {historyRows.map((row) => (
+                  {paginatedHistoryRows.map((row) => (
                     <tr key={row.id} className="hover:bg-surface-container-low/50 transition-colors">
                       <td className="py-3.5 px-6">
                         <div className="flex items-center gap-3">
@@ -397,6 +432,12 @@ export default function AdminPlottingPage() {
                   ))}
                 </tbody>
               </table>
+              <Pagination
+                totalItems={historyRows.length}
+                currentPage={safeHistoryPage}
+                onPageChange={setHistoryPage}
+                itemLabel="riwayat pergantian"
+              />
             </div>
           )}
         </div>

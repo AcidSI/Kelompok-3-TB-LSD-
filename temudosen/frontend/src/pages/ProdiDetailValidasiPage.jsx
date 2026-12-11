@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import AppLayout from '../components/AppLayout';
+import Pagination, { DEFAULT_PAGE_SIZE } from '../components/Pagination';
 import { LogbookStatusBadge } from '../components/StatusBadge';
 import { useApp } from '../services/AppContext';
 import {
@@ -58,6 +59,7 @@ function ProdiDetailValidasiInner({ mahasiswaId }) {
 
   const [decisionOverride, setDecisionOverride] = useState(null);
   const [catatanProdiOverride, setCatatanProdiOverride] = useState(null);
+  const [logbookPage, setLogbookPage] = useState(1);
   const decision = decisionOverride ?? (
     existingVal?.status_layak || (isEligible ? 'LAYAK_SIDANG' : 'BELUM_LAYAK')
   );
@@ -77,6 +79,17 @@ function ProdiDetailValidasiInner({ mahasiswaId }) {
       }))
       .sort((a, b) => parseDateTime(b.waktu_mulai) - parseDateTime(a.waktu_mulai));
   }, [detail]);
+
+  const totalLogbookPages = Math.max(1, Math.ceil(studentLogbooks.length / DEFAULT_PAGE_SIZE));
+  const safeLogbookPage = Math.min(logbookPage, totalLogbookPages);
+  const paginatedLogbooks = useMemo(
+    () =>
+      studentLogbooks.slice(
+        (safeLogbookPage - 1) * DEFAULT_PAGE_SIZE,
+        safeLogbookPage * DEFAULT_PAGE_SIZE,
+      ),
+    [studentLogbooks, safeLogbookPage],
+  );
 
   const progressPct = Math.min(100, Math.round((accCount / 8) * 100));
 
@@ -312,7 +325,9 @@ function ProdiDetailValidasiInner({ mahasiswaId }) {
                   Belum ada riwayat logbook untuk mahasiswa ini.
                 </div>
               ) : (
-                studentLogbooks.map((lb, idx) => (
+                paginatedLogbooks.map((lb, idx) => {
+                  const globalIdx = (safeLogbookPage - 1) * DEFAULT_PAGE_SIZE + idx;
+                  return (
                   <div
                     key={lb.logbook_id}
                     className="rounded-xl p-4 bg-surface hover:bg-surface-container-low/60 border border-outline-variant/20 transition-colors"
@@ -320,7 +335,7 @@ function ProdiDetailValidasiInner({ mahasiswaId }) {
                     <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
                       <div className="flex items-center gap-2.5">
                         <span className="w-7 h-7 rounded-lg bg-surface-container text-primary font-code-mono text-code-mono font-bold flex items-center justify-center">
-                          {String(studentLogbooks.length - idx).padStart(2, '0')}
+                          {String(studentLogbooks.length - globalIdx).padStart(2, '0')}
                         </span>
                         <span className="text-title-md text-on-surface font-semibold">
                           {formatSlotDate(lb.slot?.waktu_mulai)} &bull;{' '}
@@ -348,9 +363,21 @@ function ProdiDetailValidasiInner({ mahasiswaId }) {
                       </div>
                     </div>
                   </div>
-                ))
+                  );
+                })
               )}
             </div>
+            {studentLogbooks.length > 0 && (
+              <div className="mt-4 rounded-xl overflow-hidden border border-outline-variant/20">
+                <Pagination
+                  totalItems={studentLogbooks.length}
+                  currentPage={safeLogbookPage}
+                  onPageChange={setLogbookPage}
+                  itemLabel="riwayat logbook"
+                  className="border-t-0"
+                />
+              </div>
+            )}
           </div>
 
           {/* Decision Panel */}

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import AppLayout from '../components/AppLayout';
+import Pagination, { DEFAULT_PAGE_SIZE } from '../components/Pagination';
 import { SlotStatusBadge } from '../components/StatusBadge';
 import { useApp } from '../services/AppContext';
 import {
@@ -27,6 +28,7 @@ export default function DosenSlotsPage() {
   const [timeInput, setTimeInput] = useState('09:00');
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [search, setSearch] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
@@ -61,6 +63,17 @@ export default function DosenSlotsPage() {
       return haystack.includes(q);
     });
   }, [mySlots, statusFilter, search, getUserById]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredSlots.length / DEFAULT_PAGE_SIZE));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedSlots = useMemo(
+    () =>
+      filteredSlots.slice(
+        (safePage - 1) * DEFAULT_PAGE_SIZE,
+        safePage * DEFAULT_PAGE_SIZE,
+      ),
+    [filteredSlots, safePage],
+  );
 
   async function handleCreateSlot(e) {
     e.preventDefault();
@@ -173,7 +186,10 @@ export default function DosenSlotsPage() {
                   <button
                     key={f.key}
                     type="button"
-                    onClick={() => setStatusFilter(f.key)}
+                    onClick={() => {
+                      setStatusFilter(f.key);
+                      setCurrentPage(1);
+                    }}
                     className={`px-3 py-1.5 rounded-lg text-label-md whitespace-nowrap transition-colors ${
                       active
                         ? 'bg-primary-container text-on-primary font-semibold shadow-xs'
@@ -193,7 +209,10 @@ export default function DosenSlotsPage() {
               <input
                 type="text"
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setCurrentPage(1);
+                }}
                 placeholder="Cari tanggal / nama / NIM..."
                 className="w-full h-10 pl-9 pr-3 rounded-lg bg-surface-container-low text-on-surface text-body-sm outline-none placeholder:text-outline border border-outline-variant/30 focus:border-primary-container"
               />
@@ -211,7 +230,7 @@ export default function DosenSlotsPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-outline-variant/20 text-body-md text-on-surface">
-                {filteredSlots.map((slot) => {
+                {paginatedSlots.map((slot) => {
                   const mhs = slot.mahasiswa_id ? getUserById(slot.mahasiswa_id) : null;
                   const lb = logbooks.find((l) => l.slot_id === slot.slot_id);
                   const dt = parseDateTime(slot.waktu_mulai);
@@ -313,7 +332,7 @@ export default function DosenSlotsPage() {
 
                           {lb && (
                             <Link
-                              to="/dosen/logbook"
+                              to={`/dosen/logbook?logbookId=${lb.logbook_id}`}
                               className="px-3 py-1.5 rounded-lg bg-surface-container-low text-primary hover:bg-primary-container hover:text-on-primary text-label-md font-semibold transition-colors"
                             >
                               Lihat Logbook
@@ -337,9 +356,12 @@ export default function DosenSlotsPage() {
             </table>
           </div>
 
-          <div className="p-4 bg-surface-container-low/50 border-t border-outline-variant/20 flex items-center justify-between text-body-sm text-on-surface-variant">
-            <span>Menampilkan {filteredSlots.length} data slot akademik</span>
-          </div>
+          <Pagination
+            totalItems={filteredSlots.length}
+            currentPage={safePage}
+            onPageChange={setCurrentPage}
+            itemLabel="data slot akademik"
+          />
         </div>
 
         {/* Rule Footer */}

@@ -154,7 +154,7 @@ async function ensureDemoLogbookHistory(connection, mahasiswaId, dosenId, option
     const waktuMulai = await findDemoSlotTime(
       connection,
       dosenId,
-      options.daysAgo + (index * 2),
+      options.daysAgo + ((options.total - 1 - index) * 2),
     );
     const statusAcc = index < options.approved ? 'ACC' : 'REVISI';
     const statusSlot = statusAcc === 'ACC' ? 'SELESAI' : 'DIPESAN';

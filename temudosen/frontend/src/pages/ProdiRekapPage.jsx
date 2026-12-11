@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import AppLayout from '../components/AppLayout';
 import Modal from '../components/Modal';
+import Pagination, { DEFAULT_PAGE_SIZE } from '../components/Pagination';
 import { useApp } from '../services/AppContext';
 import { getInitials } from '../services/formatters';
 
@@ -19,6 +20,7 @@ export default function ProdiRekapPage() {
   const [search, setSearch] = useState('');
   const [dosenFilter, setDosenFilter] = useState('ALL');
   const [statusFilter, setStatusFilter] = useState('ALL');
+  const [currentPage, setCurrentPage] = useState(1);
 
   const [modalRow, setModalRow] = useState(null);
   const [catatanProdi, setCatatanProdi] = useState('');
@@ -56,6 +58,17 @@ export default function ProdiRekapPage() {
       return matchSearch && matchDosen && matchStatus;
     });
   }, [allRows, search, dosenFilter, statusFilter]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredRows.length / DEFAULT_PAGE_SIZE));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedRows = useMemo(
+    () =>
+      filteredRows.slice(
+        (safePage - 1) * DEFAULT_PAGE_SIZE,
+        safePage * DEFAULT_PAGE_SIZE,
+      ),
+    [filteredRows, safePage],
+  );
 
   const counts = useMemo(
     () => ({
@@ -153,7 +166,10 @@ export default function ProdiRekapPage() {
             <input
               type="text"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setCurrentPage(1);
+              }}
               placeholder="Cari nama atau NIM mahasiswa..."
               className="w-full pl-10 pr-3 h-10 rounded-lg bg-surface border border-outline-variant/40 text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary"
             />
@@ -161,7 +177,10 @@ export default function ProdiRekapPage() {
           <div className="md:col-span-3">
             <select
               value={dosenFilter}
-              onChange={(e) => setDosenFilter(e.target.value)}
+              onChange={(e) => {
+                setDosenFilter(e.target.value);
+                setCurrentPage(1);
+              }}
               aria-label="Filter dosen pembimbing"
               className="w-full h-10 px-3 rounded-lg bg-surface border border-outline-variant/40 text-label-md text-on-surface focus:outline-none focus:border-primary"
             >
@@ -176,7 +195,10 @@ export default function ProdiRekapPage() {
           <div className="md:col-span-3">
             <select
               value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
+              onChange={(e) => {
+                setStatusFilter(e.target.value);
+                setCurrentPage(1);
+              }}
               aria-label="Filter status kelayakan"
               className="w-full h-10 px-3 rounded-lg bg-surface border border-outline-variant/40 text-label-md text-on-surface focus:outline-none focus:border-primary"
             >
@@ -202,7 +224,7 @@ export default function ProdiRekapPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-surface-container text-body-md text-on-surface">
-                {filteredRows.map((row) => {
+                {paginatedRows.map((row) => {
                   const pct = Math.min(100, (row.accCount / 8) * 100);
                   const met = row.accCount >= 8;
                   return (
@@ -304,11 +326,13 @@ export default function ProdiRekapPage() {
               </tbody>
             </table>
           </div>
-          <div className="px-6 py-3 bg-surface-container-low/50 border-t border-outline-variant/30 flex items-center justify-between text-outline text-label-sm">
-            <span>
-              Menampilkan <strong className="text-on-surface">{filteredRows.length}</strong> dari{' '}
-              {allRows.length} mahasiswa skripsi aktif
-            </span>
+          <Pagination
+            totalItems={filteredRows.length}
+            currentPage={safePage}
+            onPageChange={setCurrentPage}
+            itemLabel="mahasiswa skripsi aktif"
+          />
+          <div className="px-6 py-2.5 bg-surface-container-low/40 border-t border-outline-variant/20 flex items-center justify-end text-outline text-label-sm">
             <span className="font-code-mono text-code-mono text-on-surface-variant">
               Koor. Prodi: {currentUser?.nama}
             </span>

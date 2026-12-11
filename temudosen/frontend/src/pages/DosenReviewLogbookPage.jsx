@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import AppLayout from '../components/AppLayout';
+import Pagination, { DEFAULT_PAGE_SIZE } from '../components/Pagination';
 import { LogbookStatusBadge } from '../components/StatusBadge';
 import { useApp } from '../services/AppContext';
 import {
@@ -18,9 +20,12 @@ const STATUS_TABS = [
 
 export default function DosenReviewLogbookPage() {
   const { currentUser, slots, logbooks, reviewLogbook, getUserById } = useApp();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const targetLogbookId = Number(searchParams.get('logbookId')) || null;
 
   const [statusTab, setStatusTab] = useState('ALL');
   const [selectedId, setSelectedId] = useState(null);
+  const [pageState, setPageState] = useState(null);
   const [catatanDosen, setCatatanDosen] = useState('');
 
   const myLogbooks = useMemo(() => {
@@ -52,13 +57,31 @@ export default function DosenReviewLogbookPage() {
     return myLogbooks.filter((l) => l.status_acc === statusTab);
   }, [myLogbooks, statusTab]);
 
+  const resolvedSelectedId = selectedId ?? targetLogbookId;
+
   const activeItem = useMemo(() => {
-    if (selectedId) {
-      const found = filtered.find((l) => l.logbook_id === selectedId);
+    if (resolvedSelectedId) {
+      const found = filtered.find((l) => l.logbook_id === resolvedSelectedId);
       if (found) return found;
     }
     return filtered[0] || null;
-  }, [selectedId, filtered]);
+  }, [resolvedSelectedId, filtered]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / DEFAULT_PAGE_SIZE));
+  const targetIndex = useMemo(() => {
+    if (!targetLogbookId) return -1;
+    return filtered.findIndex((l) => l.logbook_id === targetLogbookId);
+  }, [filtered, targetLogbookId]);
+  const defaultPage = targetIndex >= 0 ? Math.floor(targetIndex / DEFAULT_PAGE_SIZE) + 1 : 1;
+  const currentPage = Math.min(Math.max(1, pageState ?? defaultPage), totalPages);
+  const paginatedLogbooks = useMemo(
+    () =>
+      filtered.slice(
+        (currentPage - 1) * DEFAULT_PAGE_SIZE,
+        currentPage * DEFAULT_PAGE_SIZE,
+      ),
+    [filtered, currentPage],
+  );
 
   const activeBimbinganCount = useMemo(
     () => new Set(slots.map((slot) => slot.mahasiswa_id).filter(Boolean)).size,
@@ -68,6 +91,9 @@ export default function DosenReviewLogbookPage() {
   function handleSelect(item) {
     setSelectedId(item.logbook_id);
     setCatatanDosen(item.catatan_dosen || '');
+    if (searchParams.has('logbookId')) {
+      setSearchParams({ logbookId: String(item.logbook_id) }, { replace: true });
+    }
   }
 
   async function handleAction(statusAcc) {
@@ -136,7 +162,14 @@ export default function DosenReviewLogbookPage() {
                 <button
                   key={tab.key}
                   type="button"
-                  onClick={() => setStatusTab(tab.key)}
+                  onClick={() => {
+                    setStatusTab(tab.key);
+                    setPageState(1);
+                    setSelectedId(null);
+                    if (searchParams.has('logbookId')) {
+                      setSearchParams({}, { replace: true });
+                    }
+                  }}
                   className={`px-3.5 py-1.5 rounded-lg text-label-md flex items-center gap-1.5 whitespace-nowrap transition-colors ${
                     active
                       ? 'bg-primary-container text-on-primary shadow-sm font-semibold'
@@ -168,7 +201,7 @@ export default function DosenReviewLogbookPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Column: Submission Cards */}
           <div className="lg:col-span-5 flex flex-col gap-3">
-            {filtered.map((item) => {
+            {paginatedLogbooks.map((item) => {
               const isSelected = activeItem?.logbook_id === item.logbook_id;
               return (
                 <button
@@ -231,6 +264,15 @@ export default function DosenReviewLogbookPage() {
                 </button>
               );
             })}
+            <div className="rounded-xl overflow-hidden border border-outline-variant/25 bg-surface-container-lowest shadow-sm">
+              <Pagination
+                totalItems={filtered.length}
+                currentPage={currentPage}
+                onPageChange={setPageState}
+                itemLabel="logbook"
+                className="border-t-0"
+              />
+            </div>
           </div>
 
           {/* Right Column: Detail & Review Form */}

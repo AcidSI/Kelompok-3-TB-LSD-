@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import AppLayout from '../components/AppLayout';
 import Modal from '../components/Modal';
+import Pagination, { DEFAULT_PAGE_SIZE } from '../components/Pagination';
 import { RoleBadge } from '../components/StatusBadge';
 import { useApp } from '../services/AppContext';
 import { getInitials } from '../services/formatters';
@@ -19,6 +20,7 @@ export default function AdminUsersPage() {
   const [search, setSearch] = useState('');
   const [roleFilter, setRoleFilter] = useState('ALL');
   const [statusFilter, setStatusFilter] = useState('ALL');
+  const [currentPage, setCurrentPage] = useState(1);
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editingUser, setEditingUser] = useState(null);
@@ -49,6 +51,17 @@ export default function AdminUsersPage() {
       return matchQuery && matchRole && matchStatus;
     });
   }, [users, search, roleFilter, statusFilter]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredUsers.length / DEFAULT_PAGE_SIZE));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedUsers = useMemo(
+    () =>
+      filteredUsers.slice(
+        (safePage - 1) * DEFAULT_PAGE_SIZE,
+        safePage * DEFAULT_PAGE_SIZE,
+      ),
+    [filteredUsers, safePage],
+  );
 
   function openCreateModal() {
     setEditingUser(null);
@@ -182,7 +195,10 @@ export default function AdminUsersPage() {
             <input
               type="text"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setCurrentPage(1);
+              }}
               placeholder="Cari nama, email, atau NIP/NIM..."
               className="w-full h-10 pl-9 pr-3 rounded-lg bg-surface-container-low text-on-surface text-body-md placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/20"
             />
@@ -190,7 +206,10 @@ export default function AdminUsersPage() {
           <div className="md:col-span-3">
             <select
               value={roleFilter}
-              onChange={(e) => setRoleFilter(e.target.value)}
+              onChange={(e) => {
+                setRoleFilter(e.target.value);
+                setCurrentPage(1);
+              }}
               aria-label="Filter role"
               className="w-full h-10 px-3 rounded-lg bg-surface-container-low text-on-surface text-label-md focus:outline-none focus:ring-2 focus:ring-primary/20"
             >
@@ -204,7 +223,10 @@ export default function AdminUsersPage() {
           <div className="md:col-span-3">
             <select
               value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
+              onChange={(e) => {
+                setStatusFilter(e.target.value);
+                setCurrentPage(1);
+              }}
               aria-label="Filter status"
               className="w-full h-10 px-3 rounded-lg bg-surface-container-low text-on-surface text-label-md focus:outline-none focus:ring-2 focus:ring-primary/20"
             >
@@ -230,7 +252,7 @@ export default function AdminUsersPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-surface-container text-body-md text-on-surface">
-                {filteredUsers.map((user) => {
+                {paginatedUsers.map((user) => {
                   const isActive = Number(user.status_aktif) === 1;
                   const isAdmin = user.role === 'ADMIN';
                   return (
@@ -309,11 +331,12 @@ export default function AdminUsersPage() {
               </tbody>
             </table>
           </div>
-          <div className="px-4 py-3 bg-surface-container-low text-body-sm text-on-surface-variant flex items-center justify-between">
-            <span>
-              Menampilkan {filteredUsers.length} dari {users.length} akun sivitas
-            </span>
-          </div>
+          <Pagination
+            totalItems={filteredUsers.length}
+            currentPage={safePage}
+            onPageChange={setCurrentPage}
+            itemLabel="akun sivitas"
+          />
         </div>
       </div>
 
